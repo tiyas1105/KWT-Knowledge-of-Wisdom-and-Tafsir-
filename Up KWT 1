@@ -26,7 +26,6 @@
             --font-display: 'Cormorant Garamond', serif;
             --font-quran: 'Amiri', serif;
 
-            /* Warna Tajwid */
             --tajwid-ghunnah: #15803D;
             --tajwid-idgham: #1D4ED8;
             --tajwid-ikhfa: #B45309;
@@ -34,7 +33,6 @@
             --tajwid-qalqalah: #B91C1C;
             --tajwid-mad: #0F766E;
 
-            /* Warna Penanda Kalender */
             --dot-raya: #B88446;
             --dot-peristiwa: #264638;
             --dot-puasa: #2F7D63;
@@ -54,7 +52,6 @@
             padding-top: 86px;
         }
 
-        /* --- NAVBAR --- */
         .navbar {
             position: fixed;
             top: 0;
@@ -141,7 +138,6 @@
             border-color: var(--primary-dark);
         }
 
-        /* --- HERO HEADER --- */
         .hero {
             padding: 34px 5% 20px;
             text-align: center;
@@ -168,11 +164,10 @@
         .hero p {
             color: var(--text-muted);
             font-size: 0.98rem;
-            max-width: 650px;
+            max-width: 660px;
             margin: 0 auto;
         }
 
-        /* --- CONTAINER UTAMA --- */
         .container {
             max-width: 1180px;
             margin: 0 auto;
@@ -193,7 +188,45 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* --- GRID & CARDS ELEGAN --- */
+        /* --- ULUMUL QUR'AN SECTION --- */
+        .ulum-intro-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--primary-dark);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 12px;
+            margin-bottom: 22px;
+        }
+
+        .ulum-intro-box h2 {
+            font-family: var(--font-display);
+            font-size: 1.72rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .ulum-intro-box p {
+            font-size: 0.94rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .ulum-intro-box p:last-child {
+            margin-bottom: 0;
+            color: var(--text-muted);
+        }
+
+        .ulum-section-heading {
+            font-family: var(--font-display);
+            font-size: 1.72rem;
+            color: var(--primary-dark);
+            margin-top: 28px;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
         .card-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -227,7 +260,7 @@
 
         .card h3 {
             font-family: var(--font-display);
-            font-size: 1.45rem;
+            font-size: 1.44rem;
             font-weight: 700;
             color: var(--primary-dark);
             line-height: 1.25;
@@ -235,8 +268,17 @@
         }
 
         .card p {
-            font-size: 0.92rem;
+            font-size: 0.91rem;
             color: var(--text-muted);
+        }
+
+        .kitab-author {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border-subtle);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--primary-medium);
         }
 
         /* --- MUSHAF DIGITAL --- */
@@ -325,7 +367,6 @@
             color: var(--primary-dark);
         }
 
-        /* --- DETAIL AYAT & TOOLBAR --- */
         .surah-detail-view {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
@@ -749,7 +790,6 @@
             gap: 4px;
         }
 
-        /* Tanggal Hijriyah kecil di pojok kiri atas */
         .cal-hijri-small {
             font-size: 0.68rem;
             font-weight: 700;
@@ -762,7 +802,6 @@
             color: var(--accent-gold-light);
         }
 
-        /* Tanggal Masehi (kalender umum) utama */
         .cal-masehi-num {
             font-family: var(--font-display);
             font-size: 1.32rem;
@@ -794,7 +833,6 @@
             border-radius: 50%;
         }
 
-        /* Panel Keterangan Hari & Peristiwa di Bawah Kalender */
         .cal-detail-section {
             margin-top: 20px;
             padding-top: 18px;
@@ -932,7 +970,6 @@
             color: var(--text-muted);
         }
 
-        /* --- FOOTER --- */
         footer {
             border-top: 1px solid var(--border-subtle);
             background: var(--bg-surface);
@@ -1004,7 +1041,6 @@
 </head>
 <body>
 
-    <!-- NAVBAR -->
     <nav class="navbar">
         <a href="#" class="brand-logo" onclick="switchTab('pengetahuan', null); return false;">
             <div class="logo-badge">KWT</div>
@@ -1021,58 +1057,85 @@
         </ul>
     </nav>
 
-    <!-- HERO HEADER -->
     <header class="hero">
         <h1 id="tab-title">Pengetahuan Al-Qur'an</h1>
         <div class="hero-rule"></div>
-        <p id="tab-desc">Eksplorasi khazanah keilmuan Al-Qur'an, mulai dari sejarah kodifikasi hingga aspek kebahasaan dan struktur hukum Islam.</p>
+        <p id="tab-desc">Kajian rinci Ulumul Qur'an: pengertian bahasa dan istilah, cabang pembahasan utama, serta kitab-kitab rujukan terpercaya.</p>
     </header>
 
-    <!-- MAIN CONTAINER -->
     <main class="container">
 
-        <!-- FITUR 1: PENGETAHUAN AL-QUR'AN -->
+        <!-- FITUR 1: PENGETAHUAN AL-QUR'AN (FOKUS ULUMUL QUR'AN RINCI & KITAB RUJUKAN) -->
         <section id="pengetahuan" class="tab-content active">
+            <div class="ulum-intro-box">
+                <h2>Pengertian &amp; Kedudukan Ulumul Qur'an</h2>
+                <p>
+                    Secara bahasa, <strong>Ulumul Qur'an</strong> (<em>'Ulum al-Qur'an</em>) adalah susunan <em>idhafi</em> yang bermakna ilmu-ilmu atau pemahaman yang berkaitan dengan Al-Qur'an. Secara istilah, Ulumul Qur'an adalah ilmu yang membahas berbagai aspek yang berhubungan dengan Al-Qur'an—seperti proses turunnya wahyu, urutan surah dan ayat, penghimpunan serta pembukuan mushaf, cara membaca (<em>qira'at</em>), penafsiran (<em>tafsir</em>), kemukjizatan (<em>i'jaz</em>), <em>nasikh-mansukh</em>, <em>muhkam-mutasyabih</em>, hingga penolakan terhadap keraguan atas Al-Qur'an.
+                </p>
+                <p>
+                    Ulumul Qur'an menjadi landasan metodologis sebelum seseorang menafsirkan ayat atau mengambil hukum syariat, sehingga pemahaman yang dihasilkan tetap berpijak pada riwayat, konteks, dan kaidah keilmuan yang sahih.
+                </p>
+            </div>
+
+            <h2 class="ulum-section-heading">Cabang-Cabang Pokok Pembahasan Ulumul Qur'an</h2>
             <div class="card-grid">
                 <article class="card">
-                    <div class="card-tag">Studi Ulumul Qur'an</div>
-                    <h3>Ulumul Qur'an</h3>
-                    <p>Memahami cabang keilmuan mendasar yang membahas aspek Al-Qur'an dari segi penurunan, penulisan, pengumpulan, hingga kaidah penafsirannya.</p>
+                    <div class="card-tag">Nuzul &amp; Konteks</div>
+                    <h3>Asbabun Nuzul &amp; Makkiyah-Madaniyah</h3>
+                    <p>Mengkaji peristiwa atau konteks yang melatarbelakangi turunnya suatu ayat/surah (<em>asbabun nuzul</em>) serta pembagian ayat dan surah berdasarkan periode <em>Makkiyah</em> dan <em>Madaniyah</em> beserta ciri bahasa dan temanya.</p>
                 </article>
                 <article class="card">
-                    <div class="card-tag">Konteks Historis</div>
-                    <h3>Asbabun Nuzul</h3>
-                    <p>Latar belakang dan peristiwa yang menjadi konteks diturunkannya suatu ayat atau surah untuk memahami urgensi hukum dan hikmah di dalamnya.</p>
+                    <div class="card-tag">Kodifikasi &amp; Mushaf</div>
+                    <h3>Sejarah Kodifikasi &amp; Rasm Utsmani</h3>
+                    <p>Menelusuri penghimpunan ayat sejak masa Nabi Muhammad SAW, pembukuan pada masa Khalifah Abu Bakar al-Shiddiq, hingga penyeragaman penulisan mushaf pada masa Khalifah Utsman bin Affan (<em>Rasm Utsmani</em>).</p>
                 </article>
                 <article class="card">
-                    <div class="card-tag">Periodesasi</div>
-                    <h3>Makkiyah & Madaniyah</h3>
-                    <p>Klasifikasi surah berdasarkan periode sebelum dan sesudah hijrah Nabi SAW, beserta karakteristik gaya bahasa dan substansi materinya.</p>
+                    <div class="card-tag">Bacaan &amp; Sanad</div>
+                    <h3>Ilmu Qira'at &amp; Tajwid</h3>
+                    <p>Membahas ragam bacaan Al-Qur'an yang mutawatir atau sahih dan bersambung sanadnya kepada Rasulullah SAW, serta kaidah pelafalan huruf dan hukum bacaan secara tepat.</p>
                 </article>
                 <article class="card">
-                    <div class="card-tag">Linguistik & Seni</div>
-                    <h3>Ilmu Qira'at</h3>
-                    <p>Studi mengenai ragam bacaan Al-Qur'an yang sahih dan bersambung sanadnya sampai ke Rasulullah SAW dengan perbedaan dialek dan pengucapan.</p>
+                    <div class="card-tag">Makna &amp; Ketetapan Hukum</div>
+                    <h3>Muhkam-Mutasyabih &amp; Nasikh-Mansukh</h3>
+                    <p>Membedakan ayat-ayat yang maknanya jelas dan tegas (<em>muhkam</em>) dengan yang memerlukan pendalaman makna (<em>mutasyabih</em>), serta mengkaji hukum yang diganti (<em>mansukh</em>) dan yang menggantikannya (<em>nasikh</em>).</p>
                 </article>
                 <article class="card">
-                    <div class="card-tag">Ortografi Khusus</div>
-                    <h3>Rasm Utsmani</h3>
-                    <p>Kaidah tata cara penulisan mushaf Al-Qur'an yang dibukukan pada masa Khalifah Utsman bin Affan sebagai standar penulisan mushaf resmi.</p>
+                    <div class="card-tag">Bahasa &amp; Keterkaitan Ayat</div>
+                    <h3>Gharib al-Qur'an, Munasabah, Amtsal &amp; Aqsam</h3>
+                    <p>Menjelaskan kosakata langka atau berkonotasi khusus (<em>gharib</em>), hubungan keserasian antarayat dan surah (<em>munasabah</em>), perumpamaan (<em>amtsal</em>), serta sumpah-sumpah dalam Al-Qur'an (<em>aqsam</em>).</p>
                 </article>
                 <article class="card">
-                    <div class="card-tag">Hukum & Abrogasi</div>
-                    <h3>Nasikh & Mansukh</h3>
-                    <p>Pembahasan mengenai penetapan hukum yang menghapus (nasikh) atau dihapus (mansukh) dalam tata urutan ketetapan syariat Islam.</p>
+                    <div class="card-tag">Kemukjizatan &amp; Tafsir</div>
+                    <h3>I'jaz al-Qur'an &amp; Qawa'id al-Tafsir</h3>
+                    <p>Mengkaji segi kemukjizatan Al-Qur'an dari keunggulan sastra/balaghah, kebenaran berita, dan kedalaman maknanya, serta kaidah pokok dalam menafsirkan ayat Al-Qur'an.</p>
+                </article>
+            </div>
+
+            <h2 class="ulum-section-heading">Kitab-Kitab Rujukan Terpercaya Ulumul Qur'an</h2>
+            <div class="card-grid">
+                <article class="card">
+                    <div class="card-tag">Kitab Induk Klasik</div>
+                    <h3>Al-Burhan fi 'Ulum al-Qur'an</h3>
+                    <p>Menguraikan berbagai jenis cabang ilmu Al-Qur'an secara mendalam dan rinci, diperkuat kutipan ulama terdahulu serta analisis kebahasaan dan balaghah yang luas.</p>
+                    <div class="kitab-author">Penulis: Imam Badruddin al-Zarkasyi (w. 794 H)</div>
                 </article>
                 <article class="card">
-                    <div class="card-tag">Kemukjizatan</div>
-                    <h3>I'jaz Al-Qur'an</h3>
-                    <p>Segi-segi kemukjizatan Al-Qur'an baik dari tingkat keindahan sastra, ketepatan ramalan masa depan, hingga fakta-fakta ilmiah.</p>
+                    <div class="card-tag">Kitab Induk Klasik</div>
+                    <h3>Al-Itqan fi 'Ulum al-Qur'an</h3>
+                    <p>Menghimpun sekitar 80 bab bahasan Ulumul Qur'an secara sistematis, ringkas, dan padat sebagai salah satu rujukan paling komprehensif dalam tradisi studi Al-Qur'an.</p>
+                    <div class="kitab-author">Penulis: Imam Jalaluddin al-Suyuthi (w. 911 H)</div>
                 </article>
                 <article class="card">
-                    <div class="card-tag">Sejarah Tekstual</div>
-                    <h3>Sejarah Kodifikasi</h3>
-                    <p>Perjalanan transformasi Al-Qur'an dari hafalan para sahabat, media pelepah dan batu, hingga menjadi bentuk jilidan mushaf yang utuh.</p>
+                    <div class="card-tag">Rujukan Akademik</div>
+                    <h3>Manahil al-'Irfan fi 'Ulum al-Qur'an</h3>
+                    <p>Menyajikan pembahasan Ulumul Qur'an dengan sistematika yang runtut dan jelas untuk kajian akademik tingkat lanjut, sekaligus menjelaskan keterkaitannya dengan disiplin ilmu lain.</p>
+                    <div class="kitab-author">Penulis: Syaikh Muhammad 'Abd al-'Azim al-Zarqani</div>
+                </article>
+                <article class="card">
+                    <div class="card-tag">Kitab Pengantar</div>
+                    <h3>Al-Tibyan fi 'Ulum al-Qur'an</h3>
+                    <p>Menyajikan pokok-pokok Ulumul Qur'an secara ringkas, jelas, dan mudah dipahami sebagai pengantar studi ilmu-ilmu Al-Qur'an bagi pelajar dan mahasiswa.</p>
+                    <div class="kitab-author">Penulis: Syaikh Muhammad 'Ali al-Shabuni</div>
                 </article>
             </div>
         </section>
@@ -1086,7 +1149,6 @@
                 <div class="surah-list" id="surah-container"></div>
             </div>
 
-            <!-- Detail Ayat View -->
             <div id="surah-detail-view" class="surah-detail-view">
                 <div class="top-bar-detail">
                     <button class="back-btn" onclick="closeSurahDetail()">&larr; Kembali ke Daftar Surah</button>
@@ -1096,10 +1158,9 @@
                     </div>
                 </div>
 
-                <!-- Toolbar Pengaturan Mushaf -->
                 <div class="mushaf-toolbar">
                     <div class="toolbar-group">
-                        <span class="toolbar-label">Teks Latin & Terjemahan</span>
+                        <span class="toolbar-label">Teks Latin &amp; Terjemahan</span>
                         <div class="btn-group">
                             <button id="latin-toggle-btn" class="tool-btn on" onclick="toggleLatin()">Latin: ON</button>
                             <button id="translation-toggle-btn" class="tool-btn on" onclick="toggleTranslation()">Terjemahan: ON</button>
@@ -1126,7 +1187,6 @@
                     </div>
                 </div>
 
-                <!-- Legenda Warna Tajwid -->
                 <div id="tajwid-legend" class="tajwid-legend">
                     <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-ghunnah);"></span>Ghunnah</span>
                     <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-idgham);"></span>Idgham</span>
@@ -1136,7 +1196,6 @@
                     <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-mad);"></span>Mad</span>
                 </div>
 
-                <!-- Pemutar Murottal -->
                 <div class="murottal-player-box">
                     <div class="murottal-status" id="murottal-status">Murottal Surah Siap Diputar</div>
                     <audio id="murottal-audio" controls preload="none"></audio>
@@ -1187,11 +1246,11 @@
                 </article>
                 <article class="card">
                     <div class="card-tag">Sumber Kehidupan</div>
-                    <h3>Siklus Air & Hidrologi</h3>
+                    <h3>Siklus Air &amp; Hidrologi</h3>
                     <p>Tinjauan QS. Al-Anbiya: 30 mengenai pentingnya elemen air sebagai sumber dari segala makhluk hidup serta prinsip efisiensi penggunaan air.</p>
                 </article>
                 <article class="card">
-                    <div class="card-tag">Flora & Fauna</div>
+                    <div class="card-tag">Flora &amp; Fauna</div>
                     <h3>Keseimbangan Hayati</h3>
                     <p>Pelajaran dari penamaan surah bertema hewan seperti Al-Baqarah, An-Nahl, dan An-Naml yang menegaskan pentingnya keberadaan rantai makanan dan ekosistem.</p>
                 </article>
@@ -1208,22 +1267,22 @@
             <div class="card-grid">
                 <article class="card">
                     <div class="card-tag">Akhlakul Karimah</div>
-                    <h3>Kejujuran & Integritas</h3>
+                    <h3>Kejujuran &amp; Integritas</h3>
                     <p>Meneladani perintah dalam QS. At-Taubah: 119 untuk selalu bertakwa dan menempatkan diri bersama orang-orang yang jujur dalam ucapan dan tindakan.</p>
                 </article>
                 <article class="card">
                     <div class="card-tag">Keteguhan Jiwa</div>
-                    <h3>Kesabaran & Rasa Syukur</h3>
+                    <h3>Kesabaran &amp; Rasa Syukur</h3>
                     <p>Memahami konsep dasar QS. Al-Baqarah: 153 tentang menjadikan shalat dan kesabaran sebagai penolong utama dalam menghadapi dinamika ujian hidup.</p>
                 </article>
                 <article class="card">
-                    <div class="card-tag">Sosial & Kemanusiaan</div>
-                    <h3>Kepedulian & Empati Sosial</h3>
+                    <div class="card-tag">Sosial &amp; Kemanusiaan</div>
+                    <h3>Kepedulian &amp; Empati Sosial</h3>
                     <p>Prinsip keadilan sosial dalam QS. Al-Ma'un yang mengecam pengabaian anak yatim dan keengganan membantu sesama yang membutuhkan.</p>
                 </article>
                 <article class="card">
                     <div class="card-tag">Tanggung Jawab</div>
-                    <h3>Amanah & Keadilan</h3>
+                    <h3>Amanah &amp; Keadilan</h3>
                     <p>Prinsip kepemimpinan dan penegakan hukum yang berlandaskan keadilan sesuai dengan petunjuk dalam QS. An-Nisa: 58.</p>
                 </article>
             </div>
@@ -1303,7 +1362,6 @@
 
     </main>
 
-    <!-- FOOTER -->
     <footer>
         <p>&copy; 2026 KWT (Knowledge of Wisdom and Tafsir) &bull; Dikelola oleh Kamiliyah Wahyuning Tiyas.</p>
     </footer>
@@ -1312,7 +1370,7 @@
         const tabData = {
             'pengetahuan': {
                 title: "Pengetahuan Al-Qur'an",
-                desc: "Eksplorasi khazanah keilmuan Al-Qur'an, mulai dari sejarah kodifikasi hingga aspek kebahasaan dan struktur hukum Islam."
+                desc: "Kajian rinci Ulumul Qur'an: pengertian bahasa dan istilah, cabang pembahasan utama, serta kitab-kitab rujukan terpercaya."
             },
             'mushaf': {
                 title: "Mushaf Digital 30 Juz",
@@ -1340,7 +1398,6 @@
             }
         };
 
-        // --- KALENDER MASEHI + HIJRIYAH ---
         const masehiMonthNames = [
             "Januari", "Februari", "Maret", "April", "Mei", "Juni",
             "Juli", "Agustus", "September", "Oktober", "November", "Desember"
@@ -1348,7 +1405,6 @@
 
         const indoDayNames = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jum'at", "Sabtu"];
 
-        // Konversi tanggal Masehi ke Hijriyah menggunakan Intl.DateTimeFormat (ummalqura)
         function getHijriParts(dateObj) {
             try {
                 const fmt = new Intl.DateTimeFormat('en-TN-u-ca-islamic-umalqura', {
@@ -1375,8 +1431,6 @@
             "Ramadan", "Syawal", "Zulkaidah", "Zulhijah"
         ];
 
-        // Peristiwa penting & hari raya berdasarkan tanggal Hijriyah ("bulan-hari")
-        // category: 'raya' | 'peristiwa'
         const hijriSpecialEvents = {
             "1-1": {
                 category: "raya",
@@ -1464,10 +1518,9 @@
             }
         };
 
-        // Mengumpulkan semua catatan/peristiwa (hari raya, peristiwa Islam, dan puasa sunnah) untuk suatu tanggal
         function getEntriesForDate(dateObj) {
             const h = getHijriParts(dateObj);
-            const weekday = dateObj.getDay(); // 0=Ahad, 1=Senin, 4=Kamis, 5=Jum'at
+            const weekday = dateObj.getDay();
             const entries = [];
 
             const special = hijriSpecialEvents[`${h.month}-${h.day}`];
@@ -1480,7 +1533,6 @@
                 });
             }
 
-            // Puasa Ayyamul Bidh (tanggal 13, 14, 15 Hijriyah, kecuali 13 Zulhijah yang termasuk Hari Tasyrik)
             if ([13, 14, 15].includes(h.day) && !(h.month === 12 && h.day === 13)) {
                 entries.push({
                     category: "puasa",
@@ -1490,7 +1542,6 @@
                 });
             }
 
-            // Puasa Sunnah Senin & Kamis
             if (weekday === 1 || weekday === 4) {
                 const hariLabel = weekday === 1 ? "Senin" : "Kamis";
                 entries.push({
@@ -1576,24 +1627,21 @@
             const grid = document.getElementById('cal-days-grid');
             grid.innerHTML = '';
 
-            const startWeekday = firstOfMonth.getDay(); // 0 (Ahad) - 6 (Sabtu)
+            const startWeekday = firstOfMonth.getDay();
             const totalDaysInMonth = lastOfMonth.getDate();
             const prevMonthLastDay = new Date(viewYear, viewMonth, 0).getDate();
 
-            // Hari dari bulan sebelumnya (pengisi awal baris)
             for (let i = startWeekday - 1; i >= 0; i--) {
                 const dayNum = prevMonthLastDay - i;
                 const dObj = new Date(viewYear, viewMonth - 1, dayNum);
                 grid.appendChild(createCalendarCell(dObj, true));
             }
 
-            // Hari pada bulan aktif
             for (let day = 1; day <= totalDaysInMonth; day++) {
                 const dObj = new Date(viewYear, viewMonth, day);
                 grid.appendChild(createCalendarCell(dObj, false));
             }
 
-            // Hari dari bulan berikutnya (pengisi akhir baris agar genap kelipatan 7)
             const totalCellsSoFar = grid.children.length;
             const remainder = totalCellsSoFar % 7;
             if (remainder !== 0) {
@@ -1654,7 +1702,6 @@
             const listEl = document.getElementById('cal-events-list');
             const headingEl = document.getElementById('cal-detail-heading');
 
-            // Tampilkan keterangan tanggal yang dipilih di paling atas bila ada
             const [sy, sm, sd] = selectedDateKey.split('-').map(Number);
             const selectedDateObj = new Date(sy, sm - 1, sd);
             const selectedEntries = getEntriesForDate(selectedDateObj);
@@ -1689,7 +1736,6 @@
                 `);
             }
 
-            // Kumpulkan peristiwa & puasa sunnah sepanjang bulan Masehi yang sedang ditampilkan
             const lastDay = new Date(viewYear, viewMonth + 1, 0).getDate();
             for (let day = 1; day <= lastDay; day++) {
                 const dObj = new Date(viewYear, viewMonth, day);
@@ -1698,7 +1744,6 @@
 
                 dayEntries.forEach(ev => {
                     if (activeEventFilter !== 'semua' && ev.category !== activeEventFilter) return;
-                    // Hindari duplikasi persis jika sudah tampil di kartu tanggal terpilih
                     if (dayKey === selectedDateKey) return;
 
                     cardsHtml.push(`
@@ -1717,7 +1762,6 @@
             listEl.innerHTML = cardsHtml.join('');
         }
 
-        // --- NAVIGASI TAB ---
         function switchTab(tabId, btnEl) {
             stopAutoScroll();
 
@@ -1740,7 +1784,6 @@
             }
         }
 
-        // --- MUSHAF DIGITAL ---
         let allSurahData = [];
         let currentSurahDetail = null;
         let latinEnabled = true;
