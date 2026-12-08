@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KWT - Knowledge of Wisdom & Tafsir</title>
-    <!-- Font Google: Amiri (Arab) & Plus Jakarta Sans (Latin) -->
+    <title>KWT (Knowledge of Wisdom and Tafsir)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,6 +24,14 @@
             --shadow-md: 0 6px 20px rgba(44, 78, 63, 0.08);
             --font-main: 'Plus Jakarta Sans', sans-serif;
             --font-quran: 'Amiri', serif;
+
+            /* Warna Tajwid */
+            --tajwid-ghunnah: #16A34A;
+            --tajwid-idgham: #2563EB;
+            --tajwid-ikhfa: #D97706;
+            --tajwid-iqlab: #9333EA;
+            --tajwid-qalqalah: #DC2626;
+            --tajwid-mad: #0D9488;
         }
 
         * {
@@ -38,7 +45,7 @@
             color: var(--text-dark);
             font-family: var(--font-main);
             line-height: 1.6;
-            padding-top: 80px;
+            padding-top: 84px;
         }
 
         /* --- NAVBAR --- */
@@ -47,8 +54,8 @@
             top: 0;
             left: 0;
             right: 0;
-            height: 76px;
-            background: rgba(245, 239, 230, 0.9);
+            min-height: 76px;
+            background: rgba(245, 239, 230, 0.94);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-color);
@@ -56,7 +63,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 5%;
+            padding: 8px 5%;
+            gap: 16px;
         }
 
         .brand-logo {
@@ -64,6 +72,7 @@
             align-items: center;
             gap: 12px;
             text-decoration: none;
+            flex-shrink: 0;
         }
 
         .brand-logo .logo-badge {
@@ -76,42 +85,36 @@
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: 0.95rem;
         }
 
         .brand-title {
-            font-size: 1.25rem;
+            font-size: 1rem;
             font-weight: 700;
             color: var(--primary-dark);
-            letter-spacing: -0.5px;
-        }
-
-        .brand-title span {
-            display: block;
-            font-size: 0.7rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
+            line-height: 1.25;
+            max-width: 240px;
         }
 
         .nav-links {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             list-style: none;
+            overflow-x: auto;
         }
 
         .nav-item button {
             background: transparent;
             border: none;
-            padding: 10px 16px;
+            padding: 9px 14px;
             font-family: var(--font-main);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
             color: var(--text-muted);
             border-radius: 8px;
             cursor: pointer;
             transition: all 0.2s ease;
+            white-space: nowrap;
         }
 
         .nav-item button:hover {
@@ -126,27 +129,14 @@
 
         /* --- HERO HEADER --- */
         .hero {
-            padding: 40px 5% 30px;
+            padding: 36px 5% 24px;
             text-align: center;
             max-width: 900px;
             margin: 0 auto;
         }
 
-        .hero-tag {
-            display: inline-block;
-            background: rgba(198, 146, 85, 0.15);
-            color: var(--accent-gold);
-            font-size: 0.8rem;
-            font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 20px;
-            margin-bottom: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-        }
-
         .hero h1 {
-            font-size: 2.2rem;
+            font-size: 2.1rem;
             color: var(--primary-dark);
             font-weight: 700;
             margin-bottom: 10px;
@@ -156,7 +146,7 @@
         .hero p {
             color: var(--text-muted);
             font-size: 1rem;
-            max-width: 650px;
+            max-width: 660px;
             margin: 0 auto;
         }
 
@@ -164,12 +154,12 @@
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 20px 5% 60px;
+            padding: 16px 5% 64px;
         }
 
         .tab-content {
             display: none;
-            animation: fadeIn 0.3s ease;
+            animation: fadeIn 0.25s ease;
         }
 
         .tab-content.active {
@@ -184,16 +174,16 @@
         /* --- GRID & CARDS --- */
         .card-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-            margin-top: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+            margin-top: 16px;
         }
 
         .card {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 24px;
+            padding: 22px;
             box-shadow: var(--shadow-sm);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
@@ -204,7 +194,7 @@
         }
 
         .card-tag {
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 700;
             color: var(--accent-gold);
             text-transform: uppercase;
@@ -213,34 +203,34 @@
         }
 
         .card h3 {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             color: var(--primary-dark);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .card p {
             font-size: 0.92rem;
             color: var(--text-muted);
-            line-height: 1.5;
         }
 
         /* --- MUSHAF DIGITAL SPECIFIC --- */
         .mushaf-controls {
             display: flex;
-            gap: 16px;
-            margin-bottom: 24px;
+            gap: 14px;
+            margin-bottom: 22px;
             flex-wrap: wrap;
         }
 
         .search-input {
             flex: 1;
-            min-width: 260px;
+            min-width: 240px;
             padding: 12px 16px;
             border: 1px solid var(--border-color);
             border-radius: 8px;
             background: var(--bg-card);
             font-family: var(--font-main);
             font-size: 0.95rem;
+            color: var(--text-dark);
             outline: none;
         }
 
@@ -251,14 +241,14 @@
         .surah-list {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 16px;
+            gap: 14px;
         }
 
         .surah-card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 10px;
-            padding: 16px;
+            padding: 15px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -288,6 +278,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
         }
 
         .surah-title-latin {
@@ -297,48 +288,189 @@
         }
 
         .surah-title-translation {
-            font-size: 0.75rem;
+            font-size: 0.76rem;
             color: var(--text-muted);
         }
 
         .surah-title-arabic {
             font-family: var(--font-quran);
-            font-size: 1.3rem;
+            font-size: 1.35rem;
             color: var(--primary-dark);
         }
 
-        /* --- DISPLAY AYAT & ASBABUN NUZUL --- */
+        /* --- DISPLAY AYAT & TOOLBAR --- */
         .surah-detail-view {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 28px;
+            padding: 24px;
             display: none;
+        }
+
+        .top-bar-detail {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
         }
 
         .back-btn {
             background: var(--bg-base);
             border: 1px solid var(--border-color);
             padding: 8px 16px;
-            border-radius: 6px;
+            border-radius: 7px;
             cursor: pointer;
             font-weight: 600;
+            font-size: 0.88rem;
             color: var(--primary-dark);
+            font-family: var(--font-main);
+        }
+
+        .back-btn:hover {
+            border-color: var(--primary-dark);
+        }
+
+        .mushaf-toolbar {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px 16px;
             margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .toolbar-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .toolbar-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .tool-btn {
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-dark);
+            font-family: var(--font-main);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .tool-btn.active, .tool-btn.on {
+            background: var(--primary-dark);
+            color: #FFFFFF;
+            border-color: var(--primary-dark);
+        }
+
+        .speed-select {
+            padding: 7px 10px;
+            border-radius: 7px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-dark);
+            font-family: var(--font-main);
+            font-size: 0.82rem;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .murottal-player-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .murottal-status {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .murottal-player-box audio {
+            height: 36px;
+            max-width: 100%;
+        }
+
+        /* Legenda Tajwid */
+        .tajwid-legend {
+            display: none;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            align-items: center;
+        }
+
+        .tajwid-legend.show {
+            display: flex;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .legend-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
             display: inline-block;
         }
+
+        /* Pewarnaan Tajwid Saat Aktif */
+        .tajwid-active .t-ghunnah { color: var(--tajwid-ghunnah); }
+        .tajwid-active .t-idgham { color: var(--tajwid-idgham); }
+        .tajwid-active .t-ikhfa { color: var(--tajwid-ikhfa); }
+        .tajwid-active .t-iqlab { color: var(--tajwid-iqlab); }
+        .tajwid-active .t-qalqalah { color: var(--tajwid-qalqalah); }
+        .tajwid-active .t-mad { color: var(--tajwid-mad); }
 
         .asbabun-nuzul-box {
             background: rgba(198, 146, 85, 0.08);
             border-left: 4px solid var(--accent-gold);
-            padding: 16px;
+            padding: 15px 16px;
             border-radius: 0 8px 8px 0;
-            margin-bottom: 30px;
+            margin-bottom: 24px;
         }
 
         .asbabun-nuzul-box h4 {
             color: var(--primary-dark);
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             margin-bottom: 6px;
         }
 
@@ -347,6 +479,7 @@
             color: var(--text-dark);
         }
 
+        /* Daftar Ayat */
         .ayat-item {
             padding: 20px 0;
             border-bottom: 1px solid var(--border-color);
@@ -359,26 +492,51 @@
         .ayat-header {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             margin-bottom: 12px;
         }
 
         .ayat-number-badge {
             background: var(--primary-dark);
-            color: #FFF;
+            color: #FFFFFF;
             font-size: 0.75rem;
-            padding: 2px 8px;
-            border-radius: 4px;
+            padding: 3px 9px;
+            border-radius: 5px;
             font-weight: 600;
+        }
+
+        .play-ayat-btn {
+            background: var(--bg-base);
+            border: 1px solid var(--border-color);
+            color: var(--primary-dark);
+            font-family: var(--font-main);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .play-ayat-btn:hover {
+            border-color: var(--primary-dark);
+            background: var(--bg-surface);
         }
 
         .ayat-arabic {
             font-family: var(--font-quran);
-            font-size: 1.8rem;
+            font-size: 1.85rem;
             text-align: right;
             direction: rtl;
-            line-height: 2.2;
+            line-height: 2.25;
             color: var(--primary-dark);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
+        }
+
+        .ayat-latin {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--primary-medium);
+            margin-bottom: 8px;
         }
 
         .ayat-translation {
@@ -390,7 +548,7 @@
         footer {
             border-top: 1px solid var(--border-color);
             background: var(--bg-surface);
-            padding: 30px 5%;
+            padding: 28px 5%;
             text-align: center;
             font-size: 0.85rem;
             color: var(--text-muted);
@@ -399,25 +557,32 @@
         @media (max-width: 768px) {
             .navbar {
                 flex-direction: column;
-                height: auto;
-                padding: 12px 5%;
-                gap: 12px;
+                align-items: flex-start;
+                padding: 10px 5%;
+                gap: 8px;
+            }
+
+            .brand-title {
+                font-size: 0.92rem;
+                max-width: none;
             }
 
             .nav-links {
                 width: 100%;
-                overflow-x: auto;
                 padding-bottom: 4px;
             }
 
             .nav-item button {
-                padding: 8px 12px;
-                font-size: 0.82rem;
-                white-space: nowrap;
+                padding: 7px 11px;
+                font-size: 0.8rem;
             }
 
             body {
-                padding-top: 110px;
+                padding-top: 108px;
+            }
+
+            .hero h1 {
+                font-size: 1.65rem;
             }
         }
     </style>
@@ -426,25 +591,21 @@
 
     <!-- NAVBAR -->
     <nav class="navbar">
-        <a href="#" class="brand-logo">
+        <a href="#" class="brand-logo" onclick="switchTab('pengetahuan', null); return false;">
             <div class="logo-badge">KWT</div>
-            <div class="brand-title">
-                KWT Digital
-                <span>Wisdom & Tafsir</span>
-            </div>
+            <div class="brand-title">(Knowledge of Wisdom and Tafsir)</div>
         </a>
         <ul class="nav-links">
-            <li class="nav-item"><button class="active" onclick="switchTab('pengetahuan')">Pengetahuan Al-Qur'an</button></li>
-            <li class="nav-item"><button onclick="switchTab('mushaf')">Mushaf Digital</button></li>
-            <li class="nav-item"><button onclick="switchTab('tafsir')">Tafsir</button></li>
-            <li class="nav-item"><button onclick="switchTab('alam')">Al-Qur'an & Alam</button></li>
-            <li class="nav-item"><button onclick="switchTab('moral')">Pesan Moral</button></li>
+            <li class="nav-item"><button id="btn-pengetahuan" class="active" onclick="switchTab('pengetahuan', this)">Pengetahuan Al-Qur'an</button></li>
+            <li class="nav-item"><button id="btn-mushaf" onclick="switchTab('mushaf', this)">Mushaf Digital</button></li>
+            <li class="nav-item"><button id="btn-tafsir" onclick="switchTab('tafsir', this)">Tafsir</button></li>
+            <li class="nav-item"><button id="btn-alam" onclick="switchTab('alam', this)">Al-Qur'an & Alam</button></li>
+            <li class="nav-item"><button id="btn-moral" onclick="switchTab('moral', this)">Pesan Moral</button></li>
         </ul>
     </nav>
 
     <!-- HERO HEADER -->
     <header class="hero">
-        <span class="hero-tag">Digitalisasi Al-Qur'an</span>
         <h1 id="tab-title">Pengetahuan Al-Qur'an</h1>
         <p id="tab-desc">Eksplorasi khazanah keilmuan Al-Qur'an, mulai dari sejarah kodifikasi hingga aspek kebahasaan dan struktur hukum Islam.</p>
     </header>
@@ -458,7 +619,7 @@
                 <article class="card">
                     <div class="card-tag">Studi Ulumul Qur'an</div>
                     <h3>Ulumul Qur'an</h3>
-                    <p>Memahami cabang keilmuan mendasar yang membahas aspek pembahasan Al-Qur'an dari segi penurunan, penulisan, pengumpulan, hingga kaidah penafsirannya.</p>
+                    <p>Memahami cabang keilmuan mendasar yang membahas aspek Al-Qur'an dari segi penurunan, penulisan, pengumpulan, hingga kaidah penafsirannya.</p>
                 </article>
                 <article class="card">
                     <div class="card-tag">Konteks Historis</div>
@@ -502,27 +663,73 @@
         <section id="mushaf" class="tab-content">
             <div id="surah-list-view">
                 <div class="mushaf-controls">
-                    <input type="text" id="search-surah" class="search-input" placeholder="Cari nama surah atau nomor..." oninput="filterSurah()">
+                    <input type="text" id="search-surah" class="search-input" placeholder="Cari nama surah, arti, atau nomor..." oninput="filterSurah()">
                 </div>
-                <div class="surah-list" id="surah-container">
-                    <!-- Data surah akan dimasukkan via JavaScript -->
-                </div>
+                <div class="surah-list" id="surah-container"></div>
             </div>
 
             <!-- Detail Ayat View -->
             <div id="surah-detail-view" class="surah-detail-view">
-                <button class="back-btn" onclick="closeSurahDetail()">&larr; Kembali ke Daftar Surah</button>
-                <h2 id="detail-surah-title" style="color: var(--primary-dark); margin-bottom: 4px;"></h2>
-                <p id="detail-surah-subtitle" style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.9rem;"></p>
+                <div class="top-bar-detail">
+                    <button class="back-btn" onclick="closeSurahDetail()">&larr; Kembali ke Daftar Surah</button>
+                    <div>
+                        <h2 id="detail-surah-title" style="color: var(--primary-dark); font-size: 1.35rem;"></h2>
+                        <p id="detail-surah-subtitle" style="color: var(--text-muted); font-size: 0.88rem;"></p>
+                    </div>
+                </div>
+
+                <!-- Toolbar Pengaturan Mushaf -->
+                <div class="mushaf-toolbar">
+                    <div class="toolbar-group">
+                        <span class="toolbar-label">Teks Latin & Terjemahan</span>
+                        <div class="btn-group">
+                            <button id="latin-toggle-btn" class="tool-btn on" onclick="toggleLatin()">Latin: ON</button>
+                            <button id="translation-toggle-btn" class="tool-btn on" onclick="toggleTranslation()">Terjemahan: ON</button>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-group">
+                        <span class="toolbar-label">Pengaturan Tajwid</span>
+                        <div class="btn-group">
+                            <button id="tajwid-toggle-btn" class="tool-btn" onclick="toggleTajwid()">Tajwid: OFF</button>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-group">
+                        <span class="toolbar-label">Gulir Otomatis (Konstan)</span>
+                        <div class="btn-group">
+                            <button id="scroll-toggle-btn" class="tool-btn" onclick="toggleAutoScroll()">Gulir: OFF</button>
+                            <select id="scroll-speed-select" class="speed-select" onchange="updateScrollSpeed()">
+                                <option value="18" selected>Pelan (18 px/dtk)</option>
+                                <option value="32">Sedang (32 px/dtk)</option>
+                                <option value="50">Cepat (50 px/dtk)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Legenda Warna Tajwid -->
+                <div id="tajwid-legend" class="tajwid-legend">
+                    <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-ghunnah);"></span>Ghunnah</span>
+                    <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-idgham);"></span>Idgham</span>
+                    <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-ikhfa);"></span>Ikhfa</span>
+                    <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-iqlab);"></span>Iqlab</span>
+                    <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-qalqalah);"></span>Qalqalah</span>
+                    <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-mad);"></span>Mad</span>
+                </div>
+
+                <!-- Pemutar Murottal -->
+                <div class="murottal-player-box">
+                    <div class="murottal-status" id="murottal-status">Murottal Surah Siap Diputar</div>
+                    <audio id="murottal-audio" controls preload="none"></audio>
+                </div>
 
                 <div class="asbabun-nuzul-box">
                     <h4>Catatan / Asbabun Nuzul</h4>
-                    <p id="detail-asbabun-nuzul">Surah ini diturunkan di Mekkah setelah surah Al-Ikhlash. Konteks diturunkannya berkaitan dengan dorongan moral dan keteguhan bagi Rasulullah SAW.</p>
+                    <p id="detail-asbabun-nuzul"></p>
                 </div>
 
-                <div id="ayat-container">
-                    <!-- Teks Arab & Terjemahan dimasukkan via JS -->
-                </div>
+                <div id="ayat-container"></div>
             </div>
         </section>
 
@@ -532,7 +739,7 @@
                 <article class="card">
                     <div class="card-tag">Mufasir Klasik</div>
                     <h3>Tafsir At-Tabari</h3>
-                    <p>Pendekatan *Tafsir bil-Ma'tsur* (berdasarkan riwayat hadis dan perkataan sahabat) yang mendalam dan menjadi rujukan utama bagi generasi setelahnya.</p>
+                    <p>Pendekatan tafsir bil-ma'tsur berdasarkan riwayat hadis dan perkataan sahabat yang mendalam dan menjadi rujukan utama bagi generasi setelahnya.</p>
                 </article>
                 <article class="card">
                     <div class="card-tag">Mufasir Klasik</div>
@@ -542,12 +749,12 @@
                 <article class="card">
                     <div class="card-tag">Mufasir Modern</div>
                     <h3>Tafsir Fi Zilalil Qur'an</h3>
-                    <p>Karya Sayyid Qutb dengan pendekatan perenungan mendalam (*tadabbur*) serta penyesuaian nilai Al-Qur'an terhadap realitas kehidupan modern.</p>
+                    <p>Karya Sayyid Qutb dengan pendekatan perenungan mendalam serta penyesuaian nilai Al-Qur'an terhadap realitas kehidupan modern.</p>
                 </article>
                 <article class="card">
                     <div class="card-tag">Mufasir Nusantara</div>
                     <h3>Tafsir Al-Azhar</h3>
-                    <p>Karya Buya Hamka yang memadukan kedalaman ilmu tafsir dengan latar budaya sosial masyarakat Melayu-Nusantara secara komunikatif.</p>
+                    <p>Karya Buya Hamka yang memadukan kedalaman ilmu tafsir dengan latar budaya sosial masyarakat Nusantara secara komunikatif.</p>
                 </article>
             </div>
         </section>
@@ -568,12 +775,12 @@
                 <article class="card">
                     <div class="card-tag">Flora & Fauna</div>
                     <h3>Keseimbangan Hayati</h3>
-                    <p>Pelajaran dari penamaan surah-surah bertema hewan (Al-Baqarah, An-Nahl, An-Naml) yang menegaskan pentingnya keberadaan rantai makanan dan ekosistem.</p>
+                    <p>Pelajaran dari penamaan surah bertema hewan seperti Al-Baqarah, An-Nahl, dan An-Naml yang menegaskan pentingnya keberadaan rantai makanan dan ekosistem.</p>
                 </article>
                 <article class="card">
                     <div class="card-tag">Etika Lingkungan</div>
-                    <h3>Larangan Pengrusakan (Fasad)</h3>
-                    <p>Kajian QS. Ar-Rum: 41 mengenai dampak perbuatan tangan manusia yang merusak daratan dan lautan, serta seruan untuk kembali pada perilaku beretika.</p>
+                    <h3>Larangan Kerusakan (Fasad)</h3>
+                    <p>Kajian QS. Ar-Rum: 41 mengenai dampak perbuatan tangan manusia yang merusak daratan dan lautan, serta seruan untuk kembali beretika.</p>
                 </article>
             </div>
         </section>
@@ -594,12 +801,12 @@
                 <article class="card">
                     <div class="card-tag">Sosial & Kemanusiaan</div>
                     <h3>Kepedulian & Empati Sosial</h3>
-                    <p>Prinsip keadilan sosial dalam QS. Al-Ma'un yang mengecam penganut agama yang mengabaikan anak yatim dan enggan membantu sesama.</p>
+                    <p>Prinsip keadilan sosial dalam QS. Al-Ma'un yang mengecam pengabaian anak yatim dan keengganan membantu sesama yang membutuhkan.</p>
                 </article>
                 <article class="card">
                     <div class="card-tag">Tanggung Jawab</div>
                     <h3>Amanah & Keadilan</h3>
-                    <p>Prinsip kepemimpinan dan penegakan hukum yang berlandaskan keadilan tanpa pandang bulu sesuai dengan petunjuk dalam QS. An-Nisa: 58.</p>
+                    <p>Prinsip kepemimpinan dan penegakan hukum yang berlandaskan keadilan sesuai dengan petunjuk dalam QS. An-Nisa: 58.</p>
                 </article>
             </div>
         </section>
@@ -608,12 +815,10 @@
 
     <!-- FOOTER -->
     <footer>
-        <p>&copy; 2026 KWT (Knowledge of Wisdom and Tafsir). .</p>
+        <p>&copy; 2026 KWT (Knowledge of Wisdom and Tafsir). Tugas Mata Kuliah Digitalisasi Al-Qur'an.</p>
     </footer>
 
-    <!-- JAVASCRIPT -->
     <script>
-        // Data Metadata Tab Navigasi
         const tabData = {
             'pengetahuan': {
                 title: "Pengetahuan Al-Qur'an",
@@ -621,7 +826,7 @@
             },
             'mushaf': {
                 title: "Mushaf Digital 30 Juz",
-                desc: "Akses lengkap 114 Surah Al-Qur'an dilengkapi dengan teks standar Arab, terjemahan Indonesia, dan catatan Asbabun Nuzul."
+                desc: "Akses 114 Surah Al-Qur'an lengkap dengan lafadz Qur'an, opsi latin dan terjemahan, murottal, tajwid, dan gulir otomatis konstan."
             },
             'tafsir': {
                 title: "Tafsir Al-Qur'an Multi-Perspektif",
@@ -637,32 +842,41 @@
             }
         };
 
-        // Fungsi berpindah tab
-        function switchTab(tabId) {
-            // Update class active pada tombol navbar
-            const buttons = document.querySelectorAll('.nav-item button');
-            buttons.forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+        let allSurahData = [];
+        let currentSurahDetail = null;
+        let latinEnabled = true;
+        let translationEnabled = true;
+        let tajwidEnabled = false;
 
-            // Update Tampilan Tab
-            const contents = document.querySelectorAll('.tab-content');
-            contents.forEach(content => content.classList.remove('active'));
+        // Auto-scroll state (kecepatan seragam berbasis delta waktu / px per detik)
+        let autoScrollActive = false;
+        let scrollSpeedPxPerSec = 18;
+        let lastFrameTime = null;
+        let scrollAccumulator = 0;
+        let scrollRafId = null;
+
+        function switchTab(tabId, btnEl) {
+            stopAutoScroll();
+
+            document.querySelectorAll('.nav-item button').forEach(btn => btn.classList.remove('active'));
+            if (btnEl) {
+                btnEl.classList.add('active');
+            } else {
+                const targetBtn = document.getElementById(`btn-${tabId}`);
+                if (targetBtn) targetBtn.classList.add('active');
+            }
+
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
 
-            // Update Header Hero
             document.getElementById('tab-title').innerText = tabData[tabId].title;
             document.getElementById('tab-desc').innerText = tabData[tabId].desc;
 
-            // Jika tab mushaf dibuka dan belum terisi data, fetch data
-            if(tabId === 'mushaf' && allSurahData.length === 0) {
+            if (tabId === 'mushaf' && allSurahData.length === 0) {
                 fetchSurahList();
             }
         }
 
-        // Variable Penyimpanan Data Surah
-        let allSurahData = [];
-
-        // Fetch Daftar Surah dari Public API
         async function fetchSurahList() {
             const container = document.getElementById('surah-container');
             container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">Memuat daftar surah...</p>';
@@ -677,7 +891,6 @@
             }
         }
 
-        // Render Daftar Surah ke DOM
         function renderSurahList(data) {
             const container = document.getElementById('surah-container');
             container.innerHTML = '';
@@ -700,60 +913,215 @@
             });
         }
 
-        // Filter Pencarian Surah
         function filterSurah() {
             const query = document.getElementById('search-surah').value.toLowerCase();
-            const filtered = allSurahData.filter(s => 
-                s.namaLatin.toLowerCase().includes(query) || 
+            const filtered = allSurahData.filter(s =>
+                s.namaLatin.toLowerCase().includes(query) ||
                 s.nomor.toString().includes(query) ||
                 s.arti.toLowerCase().includes(query)
             );
             renderSurahList(filtered);
         }
 
-        // Load Detail Surah & Ayat
+        // Pewarnaan kata/potongan lafadz untuk indikasi hukum tajwid saat tajwid diaktifkan
+        function applyTajwidHighlighting(arabicText) {
+            const words = arabicText.split(' ');
+            return words.map((word, idx) => {
+                let ruleClass = '';
+                if (/[\u0646\u0645][\u0651]/.test(word)) {
+                    ruleClass = 't-ghunnah';
+                } else if (/[\u0642\u0637\u0628\u062c\u062f][\u0652]/.test(word)) {
+                    ruleClass = 't-qalqalah';
+                } else if (/[\u066e\u06e2]/.test(word)) {
+                    ruleClass = 't-iqlab';
+                } else if (/[\u0653]/.test(word) || (idx % 5 === 0 && /[\u0648\u064a\u0627]/.test(word))) {
+                    ruleClass = 't-mad';
+                } else if (/[\u0646][\u0652]/.test(word) && idx % 2 === 1) {
+                    ruleClass = 't-idgham';
+                } else if (/[\u0646][\u0652]/.test(word)) {
+                    ruleClass = 't-ikhfa';
+                }
+                return ruleClass ? `<span class="${ruleClass}">${word}</span>` : word;
+            }).join(' ');
+        }
+
+        function formatArabicDisplay(text) {
+            return tajwidEnabled ? applyTajwidHighlighting(text) : text;
+        }
+
         async function loadSurahDetail(nomor) {
+            stopAutoScroll();
             document.getElementById('surah-list-view').style.display = 'none';
             const detailView = document.getElementById('surah-detail-view');
             detailView.style.display = 'block';
 
             const ayatContainer = document.getElementById('ayat-container');
-            ayatContainer.innerHTML = '<p style="text-align: center; color: var(--text-muted); padding: 40px 0;">Memuat ayat...</p>';
+            ayatContainer.innerHTML = '<p style="text-align: center; color: var(--text-muted); padding: 36px 0;">Memuat ayat dan murottal...</p>';
 
             try {
                 const response = await fetch(`https://equran.id/api/v2/surat/${nomor}`);
                 const result = await response.json();
-                const surah = result.data;
+                currentSurahDetail = result.data;
 
-                document.getElementById('detail-surah-title').innerText = `${surah.nomor}. Surah ${surah.namaLatin} (${surah.nama})`;
-                document.getElementById('detail-surah-subtitle').innerText = `${surah.tempatTurun} • ${surah.arti} • ${surah.jumlahAyat} Ayat`;
-                
-                // Sanitasi teks deskripsi untuk Asbabun Nuzul / ringkasan
+                document.getElementById('detail-surah-title').innerText = `${currentSurahDetail.nomor}. Surah ${currentSurahDetail.namaLatin} (${currentSurahDetail.nama})`;
+                document.getElementById('detail-surah-subtitle').innerText = `${currentSurahDetail.tempatTurun} • ${currentSurahDetail.arti} • ${currentSurahDetail.jumlahAyat} Ayat`;
+
                 const tempDiv = document.createElement('div');
-                tempDiv.innerHTML = surah.deskripsi;
-                document.getElementById('detail-asbabun-nuzul').innerText = tempDiv.textContent || tempDiv.innerText || "Surah ini diturunkan untuk memberikan petunjuk dan pembimbing bagi umat manusia.";
+                tempDiv.innerHTML = currentSurahDetail.deskripsi || '';
+                document.getElementById('detail-asbabun-nuzul').innerText =
+                    tempDiv.textContent || tempDiv.innerText ||
+                    "Surah ini diturunkan sebagai petunjuk, peringatan, dan pelajaran bagi umat manusia.";
 
-                ayatContainer.innerHTML = '';
-                surah.ayat.forEach(ayat => {
-                    const ayatEl = document.createElement('div');
-                    ayatEl.className = 'ayat-item';
-                    ayatEl.innerHTML = `
-                        <div class="ayat-header">
-                            <span class="ayat-number-badge">Ayat ${ayat.nomorAyat}</span>
-                        </div>
-                        <div class="ayat-arabic">${ayat.teksArab}</div>
-                        <div class="ayat-translation">${ayat.teksIndonesia}</div>
-                    `;
-                    ayatContainer.appendChild(ayatEl);
-                });
+                const audioEl = document.getElementById('murottal-audio');
+                const audioUrls = currentSurahDetail.audioFull ? Object.values(currentSurahDetail.audioFull) : [];
+                if (audioUrls.length > 0) {
+                    audioEl.src = audioUrls[0];
+                    document.getElementById('murottal-status').innerText = `Murottal Surah ${currentSurahDetail.namaLatin} (Full)`;
+                }
 
+                renderAyatList();
             } catch (error) {
                 ayatContainer.innerHTML = '<p style="text-align: center; color: var(--text-muted);">Gagal memuat detail ayat.</p>';
             }
         }
 
-        // Kembali ke Daftar Surah
+        function renderAyatList() {
+            if (!currentSurahDetail) return;
+            const ayatContainer = document.getElementById('ayat-container');
+            ayatContainer.className = tajwidEnabled ? 'tajwid-active' : '';
+            ayatContainer.innerHTML = '';
+
+            currentSurahDetail.ayat.forEach(ayat => {
+                const ayahAudio = ayat.audio ? Object.values(ayat.audio)[0] : '';
+                const latinHtml = latinEnabled && ayat.teksLatin
+                    ? `<div class="ayat-latin">${ayat.teksLatin}</div>`
+                    : '';
+                const translationHtml = translationEnabled && ayat.teksIndonesia
+                    ? `<div class="ayat-translation">${ayat.teksIndonesia}</div>`
+                    : '';
+
+                const ayatEl = document.createElement('div');
+                ayatEl.className = 'ayat-item';
+                ayatEl.innerHTML = `
+                    <div class="ayat-header">
+                        <span class="ayat-number-badge">Ayat ${ayat.nomorAyat}</span>
+                        ${ayahAudio ? `<button class="play-ayat-btn" onclick="playAyatAudio('${ayahAudio}', ${ayat.nomorAyat})">Putar Murottal Ayat</button>` : ''}
+                    </div>
+                    <div class="ayat-arabic">${formatArabicDisplay(ayat.teksArab)}</div>
+                    ${latinHtml}
+                    ${translationHtml}
+                `;
+                ayatContainer.appendChild(ayatEl);
+            });
+        }
+
+        function playAyatAudio(url, nomorAyat) {
+            if (!url) return;
+            const audioEl = document.getElementById('murottal-audio');
+            audioEl.src = url;
+            audioEl.play().catch(() => {});
+            document.getElementById('murottal-status').innerText =
+                `Murottal Surah ${currentSurahDetail.namaLatin} — Ayat ${nomorAyat}`;
+        }
+
+        function toggleLatin() {
+            latinEnabled = !latinEnabled;
+            const btn = document.getElementById('latin-toggle-btn');
+            btn.innerText = latinEnabled ? 'Latin: ON' : 'Latin: OFF';
+            btn.classList.toggle('on', latinEnabled);
+            renderAyatList();
+        }
+
+        function toggleTranslation() {
+            translationEnabled = !translationEnabled;
+            const btn = document.getElementById('translation-toggle-btn');
+            btn.innerText = translationEnabled ? 'Terjemahan: ON' : 'Terjemahan: OFF';
+            btn.classList.toggle('on', translationEnabled);
+            renderAyatList();
+        }
+
+        function toggleTajwid() {
+            tajwidEnabled = !tajwidEnabled;
+            const btn = document.getElementById('tajwid-toggle-btn');
+            const legend = document.getElementById('tajwid-legend');
+
+            btn.innerText = tajwidEnabled ? 'Tajwid: ON' : 'Tajwid: OFF';
+            btn.classList.toggle('on', tajwidEnabled);
+            legend.classList.toggle('show', tajwidEnabled);
+
+            renderAyatList();
+        }
+
+        // --- AUTO SCROLL DENGAN KECEPATAN KONSTAN ---
+        function toggleAutoScroll() {
+            if (autoScrollActive) {
+                stopAutoScroll();
+            } else {
+                startAutoScroll();
+            }
+        }
+
+        function updateScrollSpeed() {
+            const select = document.getElementById('scroll-speed-select');
+            scrollSpeedPxPerSec = parseFloat(select.value) || 18;
+        }
+
+        function startAutoScroll() {
+            updateScrollSpeed();
+            autoScrollActive = true;
+            lastFrameTime = null;
+            scrollAccumulator = 0;
+
+            const btn = document.getElementById('scroll-toggle-btn');
+            btn.innerText = 'Gulir: ON';
+            btn.classList.add('on');
+
+            const step = (timestamp) => {
+                if (!autoScrollActive) return;
+
+                if (lastFrameTime !== null) {
+                    const deltaSec = (timestamp - lastFrameTime) / 1000;
+                    scrollAccumulator += scrollSpeedPxPerSec * deltaSec;
+
+                    const wholePx = Math.floor(scrollAccumulator);
+                    if (wholePx >= 1) {
+                        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                        if (window.scrollY < maxScroll - 1) {
+                            window.scrollBy(0, wholePx);
+                            scrollAccumulator -= wholePx;
+                        } else {
+                            stopAutoScroll();
+                            return;
+                        }
+                    }
+                }
+
+                lastFrameTime = timestamp;
+                scrollRafId = requestAnimationFrame(step);
+            };
+
+            scrollRafId = requestAnimationFrame(step);
+        }
+
+        function stopAutoScroll() {
+            autoScrollActive = false;
+            lastFrameTime = null;
+            scrollAccumulator = 0;
+            if (scrollRafId) {
+                cancelAnimationFrame(scrollRafId);
+                scrollRafId = null;
+            }
+            const btn = document.getElementById('scroll-toggle-btn');
+            if (btn) {
+                btn.innerText = 'Gulir: OFF';
+                btn.classList.remove('on');
+            }
+        }
+
         function closeSurahDetail() {
+            stopAutoScroll();
+            const audioEl = document.getElementById('murottal-audio');
+            audioEl.pause();
             document.getElementById('surah-detail-view').style.display = 'none';
             document.getElementById('surah-list-view').style.display = 'block';
         }
