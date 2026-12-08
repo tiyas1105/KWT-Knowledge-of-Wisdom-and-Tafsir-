@@ -1060,7 +1060,7 @@
     <header class="hero">
         <h1 id="tab-title">Pengetahuan Al-Qur'an</h1>
         <div class="hero-rule"></div>
-        <p id="tab-desc">Kajian rinci Ulumul Qur'an: pengertian bahasa dan istilah, cabang pembahasan utama, serta kitab-kitab rujukan terpercaya.</p>
+        <p id="tab-desc">Kajian rinci Ulumul Qur'an: pengertian bahasa dan istilah serta cabang pembahasan utama.</p>
     </header>
 
     <main class="container">
@@ -1111,7 +1111,7 @@
                 </article>
             </div>
 
-            <h2 class="ulum-section-heading">Kitab-Kitab Rujukan Terpercaya Ulumul Qur'an</h2>
+            <h2 class="ulum-section-heading">Kitab-Kitab Rujukan Ulumul Qur'an</h2>
             <div class="card-grid">
                 <article class="card">
                     <div class="card-tag">Kitab Induk Klasik</div>
@@ -1370,7 +1370,7 @@
         const tabData = {
             'pengetahuan': {
                 title: "Pengetahuan Al-Qur'an",
-                desc: "Kajian rinci Ulumul Qur'an: pengertian bahasa dan istilah, cabang pembahasan utama, serta kitab-kitab rujukan terpercaya."
+                desc: "Kajian rinci Ulumul Qur'an: pengertian bahasa dan istilah serta cabang pembahasan utama."
             },
             'mushaf': {
                 title: "Mushaf Digital 30 Juz",
@@ -1784,7 +1784,6 @@
             }
         }
 
-        // --- MUSHAF DIGITAL & MUROTTAL SYAIKH MISHARY RASHID ALAFASY ---
         let allSurahData = [];
         let currentSurahDetail = null;
         let latinEnabled = true;
