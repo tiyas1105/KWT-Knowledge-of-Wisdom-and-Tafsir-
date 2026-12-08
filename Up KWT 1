@@ -1197,7 +1197,7 @@
                 </div>
 
                 <div class="murottal-player-box">
-                    <div class="murottal-status" id="murottal-status">Murottal Surah Siap Diputar</div>
+                    <div class="murottal-status" id="murottal-status">Qari: Syaikh Mishary Rashid Alafasy</div>
                     <audio id="murottal-audio" controls preload="none"></audio>
                 </div>
 
@@ -1374,7 +1374,7 @@
             },
             'mushaf': {
                 title: "Mushaf Digital 30 Juz",
-                desc: "Akses 114 Surah Al-Qur'an lengkap dengan lafadz Qur'an, opsi latin dan terjemahan, murottal, tajwid, dan gulir otomatis konstan."
+                desc: "Akses 114 Surah Al-Qur'an dengan murottal Syaikh Mishary Rashid Alafasy, opsi latin dan terjemahan, tajwid, dan gulir otomatis konstan."
             },
             'tafsir': {
                 title: "Tafsir Al-Qur'an Multi-Perspektif",
@@ -1784,6 +1784,7 @@
             }
         }
 
+        // --- MUSHAF DIGITAL & MUROTTAL SYAIKH MISHARY RASHID ALAFASY ---
         let allSurahData = [];
         let currentSurahDetail = null;
         let latinEnabled = true;
@@ -1795,6 +1796,32 @@
         let lastFrameTime = null;
         let scrollAccumulator = 0;
         let scrollRafId = null;
+
+        function pickAlafasyUrl(audioMap) {
+            if (!audioMap || typeof audioMap !== 'object') return '';
+            for (const [key, url] of Object.entries(audioMap)) {
+                const k = key.toLowerCase();
+                if ((k.includes('afasy') || k.includes('mishary')) && url) {
+                    return url;
+                }
+            }
+            return '';
+        }
+
+        function getAlafasySurahUrl(surahData) {
+            const fromApi = pickAlafasyUrl(surahData.audioFull);
+            if (fromApi) return fromApi;
+            const surahCode = String(surahData.nomor).padStart(3, '0');
+            return `https://server8.mp3quran.net/afs/${surahCode}.mp3`;
+        }
+
+        function getAlafasyAyahUrl(surahNomor, ayatObj) {
+            const fromApi = pickAlafasyUrl(ayatObj.audio);
+            if (fromApi) return fromApi;
+            const sCode = String(surahNomor).padStart(3, '0');
+            const aCode = String(ayatObj.nomorAyat).padStart(3, '0');
+            return `https://everyayah.com/data/Alafasy_128kbps/${sCode}${aCode}.mp3`;
+        }
 
         async function fetchSurahList() {
             const container = document.getElementById('surah-container');
@@ -1874,7 +1901,7 @@
             detailView.style.display = 'block';
 
             const ayatContainer = document.getElementById('ayat-container');
-            ayatContainer.innerHTML = '<p style="text-align: center; color: var(--text-muted); padding: 36px 0;">Memuat ayat dan murottal...</p>';
+            ayatContainer.innerHTML = '<p style="text-align: center; color: var(--text-muted); padding: 36px 0;">Memuat ayat dan murottal Syaikh Mishary Rashid Alafasy...</p>';
 
             try {
                 const response = await fetch(`https://equran.id/api/v2/surat/${nomor}`);
@@ -1891,11 +1918,9 @@
                     "Surah ini diturunkan sebagai petunjuk, peringatan, dan pelajaran bagi umat manusia.";
 
                 const audioEl = document.getElementById('murottal-audio');
-                const audioUrls = currentSurahDetail.audioFull ? Object.values(currentSurahDetail.audioFull) : [];
-                if (audioUrls.length > 0) {
-                    audioEl.src = audioUrls[0];
-                    document.getElementById('murottal-status').innerText = `Murottal Surah ${currentSurahDetail.namaLatin} (Full)`;
-                }
+                audioEl.src = getAlafasySurahUrl(currentSurahDetail);
+                document.getElementById('murottal-status').innerText =
+                    `Murottal Surah ${currentSurahDetail.namaLatin} — Syaikh Mishary Rashid Alafasy`;
 
                 renderAyatList();
             } catch (error) {
@@ -1910,7 +1935,7 @@
             ayatContainer.innerHTML = '';
 
             currentSurahDetail.ayat.forEach(ayat => {
-                const ayahAudio = ayat.audio ? Object.values(ayat.audio)[0] : '';
+                const ayahAudio = getAlafasyAyahUrl(currentSurahDetail.nomor, ayat);
                 const latinHtml = latinEnabled && ayat.teksLatin
                     ? `<div class="ayat-latin">${ayat.teksLatin}</div>`
                     : '';
@@ -1923,7 +1948,7 @@
                 ayatEl.innerHTML = `
                     <div class="ayat-header">
                         <span class="ayat-number-badge">Ayat ${ayat.nomorAyat}</span>
-                        ${ayahAudio ? `<button class="play-ayat-btn" onclick="playAyatAudio('${ayahAudio}', ${ayat.nomorAyat})">Putar Murottal Ayat</button>` : ''}
+                        <button class="play-ayat-btn" onclick="playAyatAudio('${ayahAudio}', ${ayat.nomorAyat})">Putar (Alafasy)</button>
                     </div>
                     <div class="ayat-arabic">${formatArabicDisplay(ayat.teksArab)}</div>
                     ${latinHtml}
@@ -1939,7 +1964,7 @@
             audioEl.src = url;
             audioEl.play().catch(() => {});
             document.getElementById('murottal-status').innerText =
-                `Murottal Surah ${currentSurahDetail.namaLatin} — Ayat ${nomorAyat}`;
+                `Surah ${currentSurahDetail.namaLatin} Ayat ${nomorAyat} — Syaikh Mishary Rashid Alafasy`;
         }
 
         function toggleLatin() {
