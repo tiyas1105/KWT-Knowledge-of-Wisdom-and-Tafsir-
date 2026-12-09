@@ -49,38 +49,132 @@
             color: var(--text-dark);
             font-family: var(--font-main);
             line-height: 1.65;
-            padding-top: 86px;
+            padding-top: 74px;
+            padding-bottom: 108px;
+            position: relative;
+            overflow-x: hidden;
         }
 
-        .navbar {
+        /* --- WALLPAPER ANIMASI ISLAMI BERGERAK --- */
+        .islamic-wallpaper {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(184, 132, 70, 0.11), transparent 42%),
+                radial-gradient(circle at 85% 80%, rgba(38, 70, 56, 0.09), transparent 45%),
+                linear-gradient(180deg, #F6F0E6 0%, #EFE6D6 100%);
+        }
+
+        .islamic-tile-layer {
+            position: absolute;
+            inset: -120px;
+            opacity: 0.24;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23264638' stroke-width='0.9'%3E%3Crect x='35' y='35' width='70' height='70'/%3E%3Crect x='35' y='35' width='70' height='70' transform='rotate(45 70 70)'/%3E%3Ccircle cx='70' cy='70' r='22' stroke='%23B88446' stroke-width='0.8'/%3E%3Cpath d='M70 12 L78 24 L70 36 L62 24 Z' stroke='%23B88446'/%3E%3Cpath d='M70 104 L78 116 L70 128 L62 116 Z' stroke='%23B88446'/%3E%3Cpath d='M12 70 L24 62 L36 70 L24 78 Z' stroke='%23B88446'/%3E%3Cpath d='M104 70 L116 62 L128 70 L116 78 Z' stroke='%23B88446'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 140px 140px;
+            animation: driftPattern 42s linear infinite;
+        }
+
+        .islamic-orb {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(184, 132, 70, 0.22);
+            background: radial-gradient(circle, rgba(255, 253, 249, 0.45) 0%, rgba(184, 132, 70, 0.04) 70%);
+        }
+
+        .islamic-orb.orb-1 {
+            width: 340px;
+            height: 340px;
+            top: -80px;
+            right: -70px;
+            animation: floatSlowA 18s ease-in-out infinite;
+        }
+
+        .islamic-orb.orb-2 {
+            width: 260px;
+            height: 260px;
+            bottom: 90px;
+            left: -80px;
+            border-color: rgba(38, 70, 56, 0.16);
+            animation: floatSlowB 22s ease-in-out infinite;
+        }
+
+        .islamic-arch-motif {
+            position: absolute;
+            width: 190px;
+            height: 230px;
+            top: 24%;
+            left: 6%;
+            opacity: 0.13;
+            animation: swayGentle 14s ease-in-out infinite;
+        }
+
+        .islamic-star-motif {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            bottom: 22%;
+            right: 7%;
+            opacity: 0.14;
+            animation: spinSlow 50s linear infinite;
+        }
+
+        @keyframes driftPattern {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(140px, 140px, 0); }
+        }
+
+        @keyframes floatSlowA {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-24px, 28px) scale(1.04); }
+        }
+
+        @keyframes floatSlowB {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(26px, -22px) scale(1.05); }
+        }
+
+        @keyframes swayGentle {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-14px) rotate(1.5deg); }
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* --- TOP BRAND HEADER --- */
+        .topbar {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
-            min-height: 76px;
-            background: rgba(250, 246, 240, 0.95);
+            height: 64px;
+            background: rgba(250, 246, 240, 0.92);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-subtle);
-            z-index: 1000;
+            z-index: 950;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 8px 5%;
-            gap: 16px;
+            padding: 0 5%;
+            gap: 12px;
         }
 
         .brand-logo {
             display: flex;
             align-items: center;
-            gap: 11px;
+            gap: 10px;
             text-decoration: none;
-            flex-shrink: 0;
         }
 
         .brand-logo .logo-badge {
-            width: 40px;
-            height: 40px;
+            width: 38px;
+            height: 38px;
             background-color: var(--primary-dark);
             color: var(--accent-gold-light);
             border-radius: 9px;
@@ -89,16 +183,48 @@
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             letter-spacing: 0.4px;
+            flex-shrink: 0;
         }
 
         .brand-title {
-            font-size: 0.96rem;
+            font-size: 0.92rem;
             font-weight: 700;
             color: var(--primary-dark);
-            line-height: 1.25;
-            max-width: 240px;
+            line-height: 1.2;
+        }
+
+        .welcome-shortcut-btn {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            color: var(--primary-dark);
+            font-family: var(--font-main);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .welcome-shortcut-btn:hover {
+            background: var(--bg-sand-soft);
+        }
+
+        /* --- BOTTOM NAVBAR / MENU DOCK --- */
+        .bottom-navbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(250, 246, 240, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border-strong);
+            box-shadow: 0 -6px 24px rgba(30, 41, 37, 0.08);
+            z-index: 1000;
+            padding: 8px 3%;
         }
 
         .nav-links {
@@ -107,6 +233,13 @@
             list-style: none;
             overflow-x: auto;
             scrollbar-width: none;
+            justify-content: flex-start;
+        }
+
+        @media (min-width: 960px) {
+            .nav-links {
+                justify-content: center;
+            }
         }
 
         .nav-links::-webkit-scrollbar {
@@ -118,13 +251,21 @@
             border: 1px solid transparent;
             padding: 8px 13px;
             font-family: var(--font-main);
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 600;
             color: var(--text-muted);
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
             white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-emoji {
+            font-size: 1rem;
+            line-height: 1;
         }
 
         .nav-item button:hover {
@@ -138,8 +279,130 @@
             border-color: var(--primary-dark);
         }
 
+        /* --- WELCOME MOTIVATION SCREEN (AWAL BUKA WEBSITE) --- */
+        .welcome-screen {
+            min-height: calc(100vh - 190px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 5% 24px;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .welcome-screen.hidden {
+            display: none;
+        }
+
+        .motivation-card {
+            width: 100%;
+            max-width: 720px;
+            background: rgba(255, 253, 249, 0.94);
+            backdrop-filter: blur(6px);
+            border: 1px solid var(--border-strong);
+            border-top: 4px solid var(--accent-gold);
+            border-radius: 18px;
+            padding: 32px 28px;
+            text-align: center;
+            box-shadow: 0 14px 36px rgba(38, 70, 56, 0.08);
+        }
+
+        .motivation-pill {
+            display: inline-block;
+            background: var(--bg-sand-soft);
+            color: var(--primary-dark);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .motivation-surah-ref {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+        }
+
+        .motivation-arabic {
+            font-family: var(--font-quran);
+            font-size: 2.05rem;
+            line-height: 2.15;
+            color: var(--primary-dark);
+            direction: rtl;
+            margin-bottom: 14px;
+        }
+
+        .motivation-translation {
+            font-size: 1.04rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            max-width: 600px;
+            margin: 0 auto 12px;
+        }
+
+        .motivation-note {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 0 auto 24px;
+        }
+
+        .motivation-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary-gold {
+            background: var(--primary-dark);
+            color: #FFFDF9;
+            border: 1px solid var(--primary-dark);
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-family: var(--font-main);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-primary-gold:hover {
+            background: var(--primary-medium);
+        }
+
+        .btn-secondary-sand {
+            background: var(--bg-surface);
+            color: var(--primary-dark);
+            border: 1px solid var(--border-strong);
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-family: var(--font-main);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-secondary-sand:hover {
+            background: var(--bg-sand-soft);
+        }
+
+        /* --- MAIN APP SHELL (SETELAH MASUK MENU) --- */
+        .main-app-shell {
+            display: none;
+        }
+
+        .main-app-shell.active {
+            display: block;
+        }
+
         .hero {
-            padding: 34px 5% 20px;
+            padding: 28px 5% 18px;
             text-align: center;
             max-width: 860px;
             margin: 0 auto;
@@ -171,7 +434,7 @@
         .container {
             max-width: 1180px;
             margin: 0 auto;
-            padding: 14px 5% 68px;
+            padding: 14px 5% 48px;
         }
 
         .tab-content {
@@ -184,7 +447,7 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
+            from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -272,13 +535,35 @@
             color: var(--text-muted);
         }
 
-        .kitab-author {
-            margin-top: 12px;
+        .card-save-row {
+            margin-top: 14px;
             padding-top: 10px;
             border-top: 1px dashed var(--border-subtle);
-            font-size: 0.82rem;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .save-mini-btn {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            color: var(--primary-dark);
+            font-family: var(--font-main);
+            font-size: 0.76rem;
             font-weight: 600;
-            color: var(--primary-medium);
+            padding: 5px 11px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .save-mini-btn:hover {
+            background: var(--bg-sand-soft);
+        }
+
+        .save-mini-btn.saved {
+            background: var(--primary-dark);
+            color: #FFFDF9;
+            border-color: var(--primary-dark);
         }
 
         /* --- MUSHAF DIGITAL --- */
@@ -561,7 +846,15 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
             margin-bottom: 12px;
+        }
+
+        .ayat-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .ayat-number-badge {
@@ -611,7 +904,7 @@
             color: var(--text-dark);
         }
 
-        /* --- KALENDER UMUM + HIJRIYAH KECIL --- */
+        /* --- KALENDER UMUM + HIJRIYAH ANGKA ARAB --- */
         .cal-shell {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
@@ -791,11 +1084,11 @@
         }
 
         .cal-hijri-small {
-            font-size: 0.68rem;
+            font-family: var(--font-quran);
+            font-size: 0.88rem;
             font-weight: 700;
             color: var(--accent-gold);
             line-height: 1.1;
-            padding-top: 2px;
         }
 
         .cal-cell.is-selected .cal-hijri-small {
@@ -939,6 +1232,109 @@
             color: var(--text-muted);
         }
 
+        .cal-event-footer-action {
+            margin-top: 8px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* --- KOLEKSI SAYA --- */
+        .collection-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .collection-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .collection-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .collection-item-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 12px;
+            padding: 18px 20px;
+        }
+
+        .collection-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .collection-type-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: var(--bg-sand-soft);
+            color: var(--primary-dark);
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+
+        .collection-arabic {
+            font-family: var(--font-quran);
+            font-size: 1.65rem;
+            line-height: 2;
+            text-align: right;
+            direction: rtl;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .collection-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .collection-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .remove-item-btn {
+            background: transparent;
+            border: 1px solid var(--border-strong);
+            color: #991B1B;
+            font-family: var(--font-main);
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .remove-item-btn:hover {
+            background: #FEE2E2;
+        }
+
+        .empty-collection-box {
+            background: var(--bg-card);
+            border: 1px dashed var(--border-strong);
+            border-radius: 12px;
+            padding: 32px 20px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
         /* --- ABOUT US --- */
         .about-card {
             background: var(--bg-card);
@@ -972,42 +1368,24 @@
 
         footer {
             border-top: 1px solid var(--border-subtle);
-            background: var(--bg-surface);
-            padding: 26px 5%;
+            background: rgba(250, 246, 240, 0.9);
+            padding: 22px 5%;
             text-align: center;
             font-size: 0.85rem;
             color: var(--text-muted);
         }
 
         @media (max-width: 768px) {
-            .navbar {
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 10px 5%;
-                gap: 8px;
-            }
-
-            .brand-title {
-                font-size: 0.9rem;
-                max-width: none;
-            }
-
-            .nav-links {
-                width: 100%;
-                padding-bottom: 2px;
-            }
-
-            .nav-item button {
-                padding: 7px 11px;
-                font-size: 0.8rem;
-            }
-
-            body {
-                padding-top: 108px;
-            }
-
             .hero h1 {
                 font-size: 2rem;
+            }
+
+            .motivation-card {
+                padding: 24px 18px;
+            }
+
+            .motivation-arabic {
+                font-size: 1.68rem;
             }
 
             .cal-body {
@@ -1025,7 +1403,7 @@
             }
 
             .cal-hijri-small {
-                font-size: 0.62rem;
+                font-size: 0.8rem;
             }
 
             .cal-masehi-num {
@@ -1041,330 +1419,396 @@
 </head>
 <body>
 
-    <nav class="navbar">
-        <a href="#" class="brand-logo" onclick="switchTab('pengetahuan', null); return false;">
+    <!-- WALLPAPER ANIMASI ISLAMI BERGERAK -->
+    <div class="islamic-wallpaper" aria-hidden="true">
+        <div class="islamic-tile-layer"></div>
+        <div class="islamic-orb orb-1"></div>
+        <div class="islamic-orb orb-2"></div>
+
+        <svg class="islamic-arch-motif" viewBox="0 0 180 220" fill="none">
+            <path d="M18 210 V95 C18 42 52 16 90 8 C128 16 162 42 162 95 V210" stroke="#264638" stroke-width="1.5"/>
+            <path d="M34 210 V102 C34 58 60 36 90 28 C120 36 146 58 146 102 V210" stroke="#B88446" stroke-width="1.2"/>
+            <circle cx="90" cy="78" r="16" stroke="#264638" stroke-width="1.2"/>
+        </svg>
+
+        <svg class="islamic-star-motif" viewBox="0 0 160 160" fill="none">
+            <rect x="30" y="30" width="100" height="100" stroke="#264638" stroke-width="1.4"/>
+            <rect x="30" y="30" width="100" height="100" transform="rotate(45 80 80)" stroke="#B88446" stroke-width="1.4"/>
+            <circle cx="80" cy="80" r="26" stroke="#264638" stroke-width="1.2"/>
+        </svg>
+    </div>
+
+    <!-- HEADER ATAS -->
+    <header class="topbar">
+        <a href="#" class="brand-logo" onclick="openWelcomeScreen(); return false;">
             <div class="logo-badge">KWT</div>
             <div class="brand-title">(Knowledge of Wisdom and Tafsir)</div>
         </a>
-        <ul class="nav-links">
-            <li class="nav-item"><button id="btn-pengetahuan" class="active" onclick="switchTab('pengetahuan', this)">Pengetahuan Al-Qur'an</button></li>
-            <li class="nav-item"><button id="btn-mushaf" onclick="switchTab('mushaf', this)">Mushaf Digital</button></li>
-            <li class="nav-item"><button id="btn-tafsir" onclick="switchTab('tafsir', this)">Tafsir</button></li>
-            <li class="nav-item"><button id="btn-alam" onclick="switchTab('alam', this)">Al-Qur'an & Alam</button></li>
-            <li class="nav-item"><button id="btn-moral" onclick="switchTab('moral', this)">Pesan Moral</button></li>
-            <li class="nav-item"><button id="btn-kalender" onclick="switchTab('kalender', this)">Kalender Hijriyah</button></li>
-            <li class="nav-item"><button id="btn-about" onclick="switchTab('about', this)">About Us</button></li>
-        </ul>
-    </nav>
-
-    <header class="hero">
-        <h1 id="tab-title">Pengetahuan Al-Qur'an</h1>
-        <div class="hero-rule"></div>
-        <p id="tab-desc">Kajian rinci Ulumul Qur'an: pengertian bahasa dan istilah serta cabang pembahasan utama.</p>
+        <button class="welcome-shortcut-btn" onclick="openWelcomeScreen()">✨ Motivasi Ayat</button>
     </header>
 
-    <main class="container">
-
-        <!-- FITUR 1: PENGETAHUAN AL-QUR'AN (FOKUS ULUMUL QUR'AN RINCI & KITAB RUJUKAN) -->
-        <section id="pengetahuan" class="tab-content active">
-            <div class="ulum-intro-box">
-                <h2>Pengertian &amp; Kedudukan Ulumul Qur'an</h2>
-                <p>
-                    Secara bahasa, <strong>Ulumul Qur'an</strong> (<em>'Ulum al-Qur'an</em>) adalah susunan <em>idhafi</em> yang bermakna ilmu-ilmu atau pemahaman yang berkaitan dengan Al-Qur'an. Secara istilah, Ulumul Qur'an adalah ilmu yang membahas berbagai aspek yang berhubungan dengan Al-Qur'an—seperti proses turunnya wahyu, urutan surah dan ayat, penghimpunan serta pembukuan mushaf, cara membaca (<em>qira'at</em>), penafsiran (<em>tafsir</em>), kemukjizatan (<em>i'jaz</em>), <em>nasikh-mansukh</em>, <em>muhkam-mutasyabih</em>, hingga penolakan terhadap keraguan atas Al-Qur'an.
-                </p>
-                <p>
-                    Ulumul Qur'an menjadi landasan metodologis sebelum seseorang menafsirkan ayat atau mengambil hukum syariat, sehingga pemahaman yang dihasilkan tetap berpijak pada riwayat, konteks, dan kaidah keilmuan yang sahih.
-                </p>
+    <!-- HALAMAN PEMBUKA MOTIVASI AYAT AL-QUR'AN -->
+    <section id="welcome-screen" class="welcome-screen">
+        <div class="motivation-card">
+            <div class="motivation-pill">Renungan &amp; Motivasi Ayat</div>
+            <div class="motivation-surah-ref" id="motivation-ref">QS. Al-Insyirah [94]: 6</div>
+            <div class="motivation-arabic" id="motivation-arabic">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+            <p class="motivation-translation" id="motivation-translation">“Sesungguhnya beserta kesulitan ada kemudahan.”</p>
+            <p class="motivation-note" id="motivation-note">Setiap ujian membawa ruang lapang dan pertolongan; tetap melangkah dengan sabar dan ikhtiar terbaik.</p>
+            <div class="motivation-actions">
+                <button class="btn-primary-gold" onclick="enterMainMenu('pengetahuan')">Masuk ke Menu Utama &rarr;</button>
+                <button class="btn-secondary-sand" onclick="cycleMotivation()">↻ Motivasi Berikutnya</button>
             </div>
+        </div>
+    </section>
 
-            <h2 class="ulum-section-heading">Cabang-Cabang Pokok Pembahasan Ulumul Qur'an</h2>
-            <div class="card-grid">
-                <article class="card">
-                    <div class="card-tag">Nuzul &amp; Konteks</div>
-                    <h3>Asbabun Nuzul &amp; Makkiyah-Madaniyah</h3>
-                    <p>Mengkaji peristiwa atau konteks yang melatarbelakangi turunnya suatu ayat/surah (<em>asbabun nuzul</em>) serta pembagian ayat dan surah berdasarkan periode <em>Makkiyah</em> dan <em>Madaniyah</em> beserta ciri bahasa dan temanya.</p>
-                </article>
-                <article class="card">
-                    <div class="card-tag">Kodifikasi &amp; Mushaf</div>
-                    <h3>Sejarah Kodifikasi &amp; Rasm Utsmani</h3>
-                    <p>Menelusuri penghimpunan ayat sejak masa Nabi Muhammad SAW, pembukuan pada masa Khalifah Abu Bakar al-Shiddiq, hingga penyeragaman penulisan mushaf pada masa Khalifah Utsman bin Affan (<em>Rasm Utsmani</em>).</p>
-                </article>
-                <article class="card">
-                    <div class="card-tag">Bacaan &amp; Sanad</div>
-                    <h3>Ilmu Qira'at &amp; Tajwid</h3>
-                    <p>Membahas ragam bacaan Al-Qur'an yang mutawatir atau sahih dan bersambung sanadnya kepada Rasulullah SAW, serta kaidah pelafalan huruf dan hukum bacaan secara tepat.</p>
-                </article>
-                <article class="card">
-                    <div class="card-tag">Makna &amp; Ketetapan Hukum</div>
-                    <h3>Muhkam-Mutasyabih &amp; Nasikh-Mansukh</h3>
-                    <p>Membedakan ayat-ayat yang maknanya jelas dan tegas (<em>muhkam</em>) dengan yang memerlukan pendalaman makna (<em>mutasyabih</em>), serta mengkaji hukum yang diganti (<em>mansukh</em>) dan yang menggantikannya (<em>nasikh</em>).</p>
-                </article>
-                <article class="card">
-                    <div class="card-tag">Bahasa &amp; Keterkaitan Ayat</div>
-                    <h3>Gharib al-Qur'an, Munasabah, Amtsal &amp; Aqsam</h3>
-                    <p>Menjelaskan kosakata langka atau berkonotasi khusus (<em>gharib</em>), hubungan keserasian antarayat dan surah (<em>munasabah</em>), perumpamaan (<em>amtsal</em>), serta sumpah-sumpah dalam Al-Qur'an (<em>aqsam</em>).</p>
-                </article>
-                <article class="card">
-                    <div class="card-tag">Kemukjizatan &amp; Tafsir</div>
-                    <h3>I'jaz al-Qur'an &amp; Qawa'id al-Tafsir</h3>
-                    <p>Mengkaji segi kemukjizatan Al-Qur'an dari keunggulan sastra/balaghah, kebenaran berita, dan kedalaman maknanya, serta kaidah pokok dalam menafsirkan ayat Al-Qur'an.</p>
-                </article>
-            </div>
+    <!-- KONTEN UTAMA SETELAH MEMBUKA MENU -->
+    <div id="main-app-shell" class="main-app-shell">
+        <header class="hero">
+            <h1 id="tab-title">Pengetahuan Al-Qur'an</h1>
+            <div class="hero-rule"></div>
+            <p id="tab-desc">Kajian rinci Ulumul Qur'an: pengertian bahasa dan istilah serta cabang pembahasan utama.</p>
+        </header>
 
-            <h2 class="ulum-section-heading">Kitab-Kitab Rujukan Ulumul Qur'an</h2>
-            <div class="card-grid">
-                <article class="card">
-                    <div class="card-tag">Kitab Induk Klasik</div>
-                    <h3>Al-Burhan fi 'Ulum al-Qur'an</h3>
-                    <p>Menguraikan berbagai jenis cabang ilmu Al-Qur'an secara mendalam dan rinci, diperkuat kutipan ulama terdahulu serta analisis kebahasaan dan balaghah yang luas.</p>
-                    <div class="kitab-author">Penulis: Imam Badruddin al-Zarkasyi (w. 794 H)</div>
-                </article>
-                <article class="card">
-                    <div class="card-tag">Kitab Induk Klasik</div>
-                    <h3>Al-Itqan fi 'Ulum al-Qur'an</h3>
-                    <p>Menghimpun sekitar 80 bab bahasan Ulumul Qur'an secara sistematis, ringkas, dan padat sebagai salah satu rujukan paling komprehensif dalam tradisi studi Al-Qur'an.</p>
-                    <div class="kitab-author">Penulis: Imam Jalaluddin al-Suyuthi (w. 911 H)</div>
-                </article>
-                <article class="card">
-                    <div class="card-tag">Rujukan Akademik</div>
-                    <h3>Manahil al-'Irfan fi 'Ulum al-Qur'an</h3>
-                    <p>Menyajikan pembahasan Ulumul Qur'an dengan sistematika yang runtut dan jelas untuk kajian akademik tingkat lanjut, sekaligus menjelaskan keterkaitannya dengan disiplin ilmu lain.</p>
-                    <div class="kitab-author">Penulis: Syaikh Muhammad 'Abd al-'Azim al-Zarqani</div>
-                </article>
-                <article class="card">
-                    <div class="card-tag">Kitab Pengantar</div>
-                    <h3>Al-Tibyan fi 'Ulum al-Qur'an</h3>
-                    <p>Menyajikan pokok-pokok Ulumul Qur'an secara ringkas, jelas, dan mudah dipahami sebagai pengantar studi ilmu-ilmu Al-Qur'an bagi pelajar dan mahasiswa.</p>
-                    <div class="kitab-author">Penulis: Syaikh Muhammad 'Ali al-Shabuni</div>
-                </article>
-            </div>
-        </section>
+        <main class="container">
 
-        <!-- FITUR 2: MUSHAF DIGITAL -->
-        <section id="mushaf" class="tab-content">
-            <div id="surah-list-view">
-                <div class="mushaf-controls">
-                    <input type="text" id="search-surah" class="search-input" placeholder="Cari nama surah, arti, atau nomor..." oninput="filterSurah()">
+            <!-- FITUR 1: PENGETAHUAN AL-QUR'AN -->
+            <section id="pengetahuan" class="tab-content active">
+                <div class="ulum-intro-box">
+                    <h2>Pengertian &amp; Kedudukan Ulumul Qur'an</h2>
+                    <p>
+                        Secara bahasa, <strong>Ulumul Qur'an</strong> (<em>'Ulum al-Qur'an</em>) adalah susunan <em>idhafi</em> yang bermakna ilmu-ilmu atau pemahaman yang berkaitan dengan Al-Qur'an. Secara istilah, Ulumul Qur'an adalah ilmu yang membahas berbagai aspek yang berhubungan dengan Al-Qur'an—seperti proses turunnya wahyu, urutan surah dan ayat, penghimpunan serta pembukuan mushaf, cara membaca (<em>qira'at</em>), penafsiran (<em>tafsir</em>), kemukjizatan (<em>i'jaz</em>), <em>nasikh-mansukh</em>, <em>muhkam-mutasyabih</em>, hingga penolakan terhadap keraguan atas Al-Qur'an.
+                    </p>
+                    <p>
+                        Ulumul Qur'an menjadi landasan metodologis sebelum seseorang menafsirkan ayat atau mengambil hukum syariat, sehingga pemahaman yang dihasilkan tetap berpijak pada riwayat, konteks, dan kaidah keilmuan yang sahih.
+                    </p>
                 </div>
-                <div class="surah-list" id="surah-container"></div>
-            </div>
 
-            <div id="surah-detail-view" class="surah-detail-view">
-                <div class="top-bar-detail">
-                    <button class="back-btn" onclick="closeSurahDetail()">&larr; Kembali ke Daftar Surah</button>
-                    <div>
-                        <h2 id="detail-surah-title" style="font-family: var(--font-display); color: var(--primary-dark); font-size: 1.65rem;"></h2>
-                        <p id="detail-surah-subtitle" style="color: var(--text-muted); font-size: 0.88rem;"></p>
+                <h2 class="ulum-section-heading">Cabang-Cabang Pokok Pembahasan Ulumul Qur'an</h2>
+                <div class="card-grid">
+                    <article class="card">
+                        <div class="card-tag">Nuzul &amp; Konteks</div>
+                        <h3>Asbabun Nuzul &amp; Makkiyah-Madaniyah</h3>
+                        <p>Mengkaji peristiwa atau konteks yang melatarbelakangi turunnya suatu ayat/surah (<em>asbabun nuzul</em>) serta pembagian ayat dan surah berdasarkan periode <em>Makkiyah</em> dan <em>Madaniyah</em> beserta ciri bahasa dan temanya.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card-tag">Kodifikasi &amp; Mushaf</div>
+                        <h3>Sejarah Kodifikasi &amp; Rasm Utsmani</h3>
+                        <p>Menelusuri penghimpunan ayat sejak masa Nabi Muhammad SAW, pembukuan pada masa Khalifah Abu Bakar al-Shiddiq, hingga penyeragaman penulisan mushaf pada masa Khalifah Utsman bin Affan (<em>Rasm Utsmani</em>).</p>
+                    </article>
+                    <article class="card">
+                        <div class="card-tag">Bacaan &amp; Sanad</div>
+                        <h3>Ilmu Qira'at &amp; Tajwid</h3>
+                        <p>Membahas ragam bacaan Al-Qur'an yang mutawatir atau sahih dan bersambung sanadnya kepada Rasulullah SAW, serta kaidah pelafalan huruf dan hukum bacaan secara tepat.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card-tag">Makna &amp; Ketetapan Hukum</div>
+                        <h3>Muhkam-Mutasyabih &amp; Nasikh-Mansukh</h3>
+                        <p>Membedakan ayat-ayat yang maknanya jelas dan tegas (<em>muhkam</em>) dengan yang memerlukan pendalaman makna (<em>mutasyabih</em>), serta mengkaji hukum yang diganti (<em>mansukh</em>) dan yang menggantikannya (<em>nasikh</em>).</p>
+                    </article>
+                    <article class="card">
+                        <div class="card-tag">Bahasa &amp; Keterkaitan Ayat</div>
+                        <h3>Gharib al-Qur'an, Munasabah, Amtsal &amp; Aqsam</h3>
+                        <p>Menjelaskan kosakata langka atau berkonotasi khusus (<em>gharib</em>), hubungan keserasian antarayat dan surah (<em>munasabah</em>), perumpamaan (<em>amtsal</em>), serta sumpah-sumpah dalam Al-Qur'an (<em>aqsam</em>).</p>
+                    </article>
+                    <article class="card">
+                        <div class="card-tag">Kemukjizatan &amp; Tafsir</div>
+                        <h3>I'jaz al-Qur'an &amp; Qawa'id al-Tafsir</h3>
+                        <p>Mengkaji segi kemukjizatan Al-Qur'an dari keunggulan sastra/balaghah, kebenaran berita, dan kedalaman maknanya, serta kaidah pokok dalam menafsirkan ayat Al-Qur'an.</p>
+                    </article>
+                </div>
+
+                <h2 class="ulum-section-heading">Kitab-Kitab Rujukan Ulumul Qur'an</h2>
+                <div class="card-grid">
+                    <article class="card">
+                        <div class="card-tag">Kitab Induk Klasik</div>
+                        <h3>Al-Burhan fi 'Ulum al-Qur'an</h3>
+                        <p>Menguraikan berbagai jenis cabang ilmu Al-Qur'an secara mendalam dan rinci, diperkuat kutipan ulama terdahulu serta analisis kebahasaan dan balaghah yang luas. — Imam Badruddin al-Zarkasyi (w. 794 H)</p>
+                    </article>
+                    <article class="card">
+                        <div class="card-tag">Kitab Induk Klasik</div>
+                        <h3>Al-Itqan fi 'Ulum al-Qur'an</h3>
+                        <p>Menghimpun sekitar 80 bab bahasan Ulumul Qur'an secara sistematis, ringkas, dan padat sebagai salah satu rujukan paling komprehensif dalam tradisi studi Al-Qur'an. — Imam Jalaluddin al-Suyuthi (w. 911 H)</p>
+                    </article>
+                    <article class="card">
+                        <div class="card-tag">Rujukan Akademik</div>
+                        <h3>Manahil al-'Irfan fi 'Ulum al-Qur'an</h3>
+                        <p>Menyajikan pembahasan Ulumul Qur'an dengan sistematika yang runtut dan jelas untuk kajian akademik tingkat lanjut, sekaligus menjelaskan keterkaitannya dengan disiplin ilmu lain. — Syaikh Muhammad 'Abd al-'Azim al-Zarqani</p>
+                    </article>
+                    <article class="card">
+                        <div class="card-tag">Kitab Pengantar</div>
+                        <h3>Al-Tibyan fi 'Ulum al-Qur'an</h3>
+                        <p>Menyajikan pokok-pokok Ulumul Qur'an secara ringkas, jelas, dan mudah dipahami sebagai pengantar studi ilmu-ilmu Al-Qur'an bagi pelajar dan mahasiswa. — Syaikh Muhammad 'Ali al-Shabuni</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- FITUR 2: MUSHAF DIGITAL -->
+            <section id="mushaf" class="tab-content">
+                <div id="surah-list-view">
+                    <div class="mushaf-controls">
+                        <input type="text" id="search-surah" class="search-input" placeholder="Cari nama surah, arti, atau nomor..." oninput="filterSurah()">
                     </div>
+                    <div class="surah-list" id="surah-container"></div>
                 </div>
 
-                <div class="mushaf-toolbar">
-                    <div class="toolbar-group">
-                        <span class="toolbar-label">Teks Latin &amp; Terjemahan</span>
-                        <div class="btn-group">
-                            <button id="latin-toggle-btn" class="tool-btn on" onclick="toggleLatin()">Latin: ON</button>
-                            <button id="translation-toggle-btn" class="tool-btn on" onclick="toggleTranslation()">Terjemahan: ON</button>
+                <div id="surah-detail-view" class="surah-detail-view">
+                    <div class="top-bar-detail">
+                        <button class="back-btn" onclick="closeSurahDetail()">&larr; Kembali ke Daftar Surah</button>
+                        <div>
+                            <h2 id="detail-surah-title" style="font-family: var(--font-display); color: var(--primary-dark); font-size: 1.65rem;"></h2>
+                            <p id="detail-surah-subtitle" style="color: var(--text-muted); font-size: 0.88rem;"></p>
                         </div>
                     </div>
 
-                    <div class="toolbar-group">
-                        <span class="toolbar-label">Pengaturan Tajwid</span>
-                        <div class="btn-group">
-                            <button id="tajwid-toggle-btn" class="tool-btn" onclick="toggleTajwid()">Tajwid: OFF</button>
-                        </div>
-                    </div>
-
-                    <div class="toolbar-group">
-                        <span class="toolbar-label">Gulir Otomatis (Konstan)</span>
-                        <div class="btn-group">
-                            <button id="scroll-toggle-btn" class="tool-btn" onclick="toggleAutoScroll()">Gulir: OFF</button>
-                            <select id="scroll-speed-select" class="speed-select" onchange="updateScrollSpeed()">
-                                <option value="18" selected>Pelan (18 px/dtk)</option>
-                                <option value="32">Sedang (32 px/dtk)</option>
-                                <option value="50">Cepat (50 px/dtk)</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="tajwid-legend" class="tajwid-legend">
-                    <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-ghunnah);"></span>Ghunnah</span>
-                    <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-idgham);"></span>Idgham</span>
-                    <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-ikhfa);"></span>Ikhfa</span>
-                    <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-iqlab);"></span>Iqlab</span>
-                    <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-qalqalah);"></span>Qalqalah</span>
-                    <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-mad);"></span>Mad</span>
-                </div>
-
-                <div class="murottal-player-box">
-                    <div class="murottal-status" id="murottal-status">Qari: Syaikh Mishary Rashid Alafasy</div>
-                    <audio id="murottal-audio" controls preload="none"></audio>
-                </div>
-
-                <div class="asbabun-nuzul-box">
-                    <h4>Catatan / Asbabun Nuzul</h4>
-                    <p id="detail-asbabun-nuzul"></p>
-                </div>
-
-                <div id="ayat-container"></div>
-            </div>
-        </section>
-
-        <!-- FITUR 3: TAFSIR AL-QUR'AN -->
-        <section id="tafsir" class="tab-content">
-            <div class="card-grid">
-                <article class="card">
-                    <div class="card-tag">Mufasir Klasik</div>
-                    <h3>Tafsir At-Tabari</h3>
-                    <p>Pendekatan tafsir bil-ma'tsur berdasarkan riwayat hadis dan perkataan sahabat yang mendalam dan menjadi rujukan utama bagi generasi setelahnya.</p>
-                </article>
-                <article class="card">
-                    <div class="card-tag">Mufasir Klasik</div>
-                    <h3>Tafsir Ibn Kathir</h3>
-                    <p>Menyajikan penafsiran ayat Al-Qur'an dengan ayat Al-Qur'an lainnya, disertai penyeleksian riwayat hadis yang teliti dan jernih.</p>
-                </article>
-                <article class="card">
-                    <div class="card-tag">Mufasir Modern</div>
-                    <h3>Tafsir Fi Zilalil Qur'an</h3>
-                    <p>Karya Sayyid Qutb dengan pendekatan perenungan mendalam serta penyesuaian nilai Al-Qur'an terhadap realitas kehidupan modern.</p>
-                </article>
-                <article class="card">
-                    <div class="card-tag">Mufasir Nusantara</div>
-                    <h3>Tafsir Al-Azhar</h3>
-                    <p>Karya Buya Hamka yang memadukan kedalaman ilmu tafsir dengan latar budaya sosial masyarakat Nusantara secara komunikatif.</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- FITUR 4: AL-QUR'AN DAN ALAM -->
-        <section id="alam" class="tab-content">
-            <div class="card-grid">
-                <article class="card">
-                    <div class="card-tag">Ekologi Islam</div>
-                    <h3>Menjaga Keharmonian Bumi</h3>
-                    <p>Penjelasan QS. Al-A'raf: 56 mengenai larangan berbuat kerusakan di muka bumi setelah Allah membaikannya, serta tugas manusia sebagai khalifah pelestari.</p>
-                </article>
-                <article class="card">
-                    <div class="card-tag">Sumber Kehidupan</div>
-                    <h3>Siklus Air &amp; Hidrologi</h3>
-                    <p>Tinjauan QS. Al-Anbiya: 30 mengenai pentingnya elemen air sebagai sumber dari segala makhluk hidup serta prinsip efisiensi penggunaan air.</p>
-                </article>
-                <article class="card">
-                    <div class="card-tag">Flora &amp; Fauna</div>
-                    <h3>Keseimbangan Hayati</h3>
-                    <p>Pelajaran dari penamaan surah bertema hewan seperti Al-Baqarah, An-Nahl, dan An-Naml yang menegaskan pentingnya keberadaan rantai makanan dan ekosistem.</p>
-                </article>
-                <article class="card">
-                    <div class="card-tag">Etika Lingkungan</div>
-                    <h3>Larangan Kerusakan (Fasad)</h3>
-                    <p>Kajian QS. Ar-Rum: 41 mengenai dampak perbuatan tangan manusia yang merusak daratan dan lautan, serta seruan untuk kembali beretika.</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- FITUR 5: PESAN MORAL DAN KANDUNGAN AYAT -->
-        <section id="moral" class="tab-content">
-            <div class="card-grid">
-                <article class="card">
-                    <div class="card-tag">Akhlakul Karimah</div>
-                    <h3>Kejujuran &amp; Integritas</h3>
-                    <p>Meneladani perintah dalam QS. At-Taubah: 119 untuk selalu bertakwa dan menempatkan diri bersama orang-orang yang jujur dalam ucapan dan tindakan.</p>
-                </article>
-                <article class="card">
-                    <div class="card-tag">Keteguhan Jiwa</div>
-                    <h3>Kesabaran &amp; Rasa Syukur</h3>
-                    <p>Memahami konsep dasar QS. Al-Baqarah: 153 tentang menjadikan shalat dan kesabaran sebagai penolong utama dalam menghadapi dinamika ujian hidup.</p>
-                </article>
-                <article class="card">
-                    <div class="card-tag">Sosial &amp; Kemanusiaan</div>
-                    <h3>Kepedulian &amp; Empati Sosial</h3>
-                    <p>Prinsip keadilan sosial dalam QS. Al-Ma'un yang mengecam pengabaian anak yatim dan keengganan membantu sesama yang membutuhkan.</p>
-                </article>
-                <article class="card">
-                    <div class="card-tag">Tanggung Jawab</div>
-                    <h3>Amanah &amp; Keadilan</h3>
-                    <p>Prinsip kepemimpinan dan penegakan hukum yang berlandaskan keadilan sesuai dengan petunjuk dalam QS. An-Nisa: 58.</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- FITUR 6: KALENDER UMUM + HIJRIYAH -->
-        <section id="kalender" class="tab-content">
-            <div class="cal-shell">
-                <div class="cal-banner">
-                    <div>
-                        <div class="cal-banner-today" id="cal-today-masehi">Rabu, 9 Desember 2026</div>
-                        <div class="cal-banner-hijri-sub" id="cal-today-hijri">Kalender Masehi &amp; Penanggalan Hijriyah</div>
-                    </div>
-                    <button class="back-btn" onclick="goToCurrentMonth()">Hari Ini</button>
-                </div>
-
-                <div class="cal-month-bar">
-                    <button class="cal-nav-btn" onclick="shiftCalendarMonth(-1)" title="Bulan Sebelumnya">&lsaquo;</button>
-                    <div class="cal-month-center">
-                        <div class="cal-month-masehi" id="cal-month-label">Desember 2026</div>
-                        <div class="cal-month-hijri-pair" id="cal-hijri-range-label">Hijriyah</div>
-                    </div>
-                    <button class="cal-nav-btn" onclick="shiftCalendarMonth(1)" title="Bulan Berikutnya">&rsaquo;</button>
-                </div>
-
-                <div class="cal-legend-strip">
-                    <span class="cal-legend-item"><span class="cal-dot" style="background: var(--dot-raya);"></span>Hari Raya / Hari Besar Islam</span>
-                    <span class="cal-legend-item"><span class="cal-dot" style="background: var(--dot-peristiwa);"></span>Peristiwa Penting Umat Islam</span>
-                    <span class="cal-legend-item"><span class="cal-dot" style="background: var(--dot-puasa);"></span>Puasa Sunnah</span>
-                </div>
-
-                <div class="cal-body">
-                    <div class="cal-weekdays">
-                        <div class="cal-weekday">Ahad</div>
-                        <div class="cal-weekday">Senin</div>
-                        <div class="cal-weekday">Selasa</div>
-                        <div class="cal-weekday">Rabu</div>
-                        <div class="cal-weekday">Kamis</div>
-                        <div class="cal-weekday is-friday">Jum'at</div>
-                        <div class="cal-weekday">Sabtu</div>
-                    </div>
-
-                    <div id="cal-days-grid" class="cal-days-grid"></div>
-
-                    <div class="cal-detail-section">
-                        <div class="cal-detail-header">
-                            <h3 id="cal-detail-heading">Keterangan Hari &amp; Peristiwa Penting</h3>
-                            <div class="cal-filter-pills">
-                                <button id="filter-semua" class="cal-filter-btn active" onclick="setEventFilter('semua')">Semua</button>
-                                <button id="filter-raya" class="cal-filter-btn" onclick="setEventFilter('raya')">Hari Raya</button>
-                                <button id="filter-peristiwa" class="cal-filter-btn" onclick="setEventFilter('peristiwa')">Peristiwa Islam</button>
-                                <button id="filter-puasa" class="cal-filter-btn" onclick="setEventFilter('puasa')">Puasa Sunnah</button>
+                    <div class="mushaf-toolbar">
+                        <div class="toolbar-group">
+                            <span class="toolbar-label">Teks Latin &amp; Terjemahan</span>
+                            <div class="btn-group">
+                                <button id="latin-toggle-btn" class="tool-btn on" onclick="toggleLatin()">Latin: ON</button>
+                                <button id="translation-toggle-btn" class="tool-btn on" onclick="toggleTranslation()">Terjemahan: ON</button>
                             </div>
                         </div>
-                        <div id="cal-events-list" class="cal-event-cards"></div>
+
+                        <div class="toolbar-group">
+                            <span class="toolbar-label">Pengaturan Tajwid</span>
+                            <div class="btn-group">
+                                <button id="tajwid-toggle-btn" class="tool-btn" onclick="toggleTajwid()">Tajwid: OFF</button>
+                            </div>
+                        </div>
+
+                        <div class="toolbar-group">
+                            <span class="toolbar-label">Gulir Otomatis (Konstan)</span>
+                            <div class="btn-group">
+                                <button id="scroll-toggle-btn" class="tool-btn" onclick="toggleAutoScroll()">Gulir: OFF</button>
+                                <select id="scroll-speed-select" class="speed-select" onchange="updateScrollSpeed()">
+                                    <option value="18" selected>Pelan (18 px/dtk)</option>
+                                    <option value="32">Sedang (32 px/dtk)</option>
+                                    <option value="50">Cepat (50 px/dtk)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tajwid-legend" class="tajwid-legend">
+                        <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-ghunnah);"></span>Ghunnah</span>
+                        <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-idgham);"></span>Idgham</span>
+                        <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-ikhfa);"></span>Ikhfa</span>
+                        <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-iqlab);"></span>Iqlab</span>
+                        <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-qalqalah);"></span>Qalqalah</span>
+                        <span class="legend-item"><span class="legend-dot" style="background: var(--tajwid-mad);"></span>Mad</span>
+                    </div>
+
+                    <div class="murottal-player-box">
+                        <div class="murottal-status" id="murottal-status">Qari: Syaikh Mishary Rashid Alafasy</div>
+                        <audio id="murottal-audio" controls preload="none"></audio>
+                    </div>
+
+                    <div class="asbabun-nuzul-box">
+                        <h4>Catatan / Asbabun Nuzul</h4>
+                        <p id="detail-asbabun-nuzul"></p>
+                    </div>
+
+                    <div id="ayat-container"></div>
+                </div>
+            </section>
+
+            <!-- FITUR 3: TAFSIR AL-QUR'AN -->
+            <section id="tafsir" class="tab-content">
+                <div class="card-grid" id="tafsir-cards-grid">
+                    <article class="card">
+                        <div class="card-tag">Mufasir Klasik</div>
+                        <h3>Tafsir At-Tabari</h3>
+                        <p>Pendekatan tafsir bil-ma'tsur berdasarkan riwayat hadis dan perkataan sahabat yang mendalam dan menjadi rujukan utama bagi generasi setelahnya.</p>
+                        <div class="card-save-row">
+                            <button class="save-mini-btn" onclick="saveTafsirItem('tafsir-tabari', 'Tafsir At-Tabari', 'Mufasir Klasik', 'Pendekatan tafsir bil-ma\'tsur berdasarkan riwayat hadis dan perkataan sahabat yang mendalam dan menjadi rujukan utama bagi generasi setelahnya.', this)">☆ Simpan Tafsir</button>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="card-tag">Mufasir Klasik</div>
+                        <h3>Tafsir Ibn Kathir</h3>
+                        <p>Menyajikan penafsiran ayat Al-Qur'an dengan ayat Al-Qur'an lainnya, disertai penyeleksian riwayat hadis yang teliti dan jernih.</p>
+                        <div class="card-save-row">
+                            <button class="save-mini-btn" onclick="saveTafsirItem('tafsir-ibn-kathir', 'Tafsir Ibn Kathir', 'Mufasir Klasik', 'Menyajikan penafsiran ayat Al-Qur\'an dengan ayat Al-Qur\'an lainnya, disertai penyeleksian riwayat hadis yang teliti dan jernih.', this)">☆ Simpan Tafsir</button>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="card-tag">Mufasir Modern</div>
+                        <h3>Tafsir Fi Zilalil Qur'an</h3>
+                        <p>Karya Sayyid Qutb dengan pendekatan perenungan mendalam serta penyesuaian nilai Al-Qur'an terhadap realitas kehidupan modern.</p>
+                        <div class="card-save-row">
+                            <button class="save-mini-btn" onclick="saveTafsirItem('tafsir-zilal', 'Tafsir Fi Zilalil Qur\'an', 'Mufasir Modern', 'Karya Sayyid Qutb dengan pendekatan perenungan mendalam serta penyesuaian nilai Al-Qur\'an terhadap realitas kehidupan modern.', this)">☆ Simpan Tafsir</button>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="card-tag">Mufasir Nusantara</div>
+                        <h3>Tafsir Al-Azhar</h3>
+                        <p>Karya Buya Hamka yang memadukan kedalaman ilmu tafsir dengan latar budaya sosial masyarakat Nusantara secara komunikatif.</p>
+                        <div class="card-save-row">
+                            <button class="save-mini-btn" onclick="saveTafsirItem('tafsir-azhar', 'Tafsir Al-Azhar', 'Mufasir Nusantara', 'Karya Buya Hamka yang memadukan kedalaman ilmu tafsir dengan latar budaya sosial masyarakat Nusantara secara komunikatif.', this)">☆ Simpan Tafsir</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- FITUR 4: AL-QUR'AN DAN ALAM -->
+            <section id="alam" class="tab-content">
+                <div class="card-grid">
+                    <article class="card">
+                        <div class="card-tag">Ekologi Islam</div>
+                        <h3>Menjaga Keharmonian Bumi</h3>
+                        <p>Penjelasan QS. Al-A'raf: 56 mengenai larangan berbuat kerusakan di muka bumi setelah Allah membaikannya, serta tugas manusia sebagai khalifah pelestari.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card-tag">Sumber Kehidupan</div>
+                        <h3>Siklus Air &amp; Hidrologi</h3>
+                        <p>Tinjauan QS. Al-Anbiya: 30 mengenai pentingnya elemen air sebagai sumber dari segala makhluk hidup serta prinsip efisiensi penggunaan air.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card-tag">Flora &amp; Fauna</div>
+                        <h3>Keseimbangan Hayati</h3>
+                        <p>Pelajaran dari penamaan surah bertema hewan seperti Al-Baqarah, An-Nahl, dan An-Naml yang menegaskan pentingnya keberadaan rantai makanan dan ekosistem.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card-tag">Etika Lingkungan</div>
+                        <h3>Larangan Kerusakan (Fasad)</h3>
+                        <p>Kajian QS. Ar-Rum: 41 mengenai dampak perbuatan tangan manusia yang merusak daratan dan lautan, serta seruan untuk kembali beretika.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- FITUR 5: PESAN MORAL DAN KANDUNGAN AYAT -->
+            <section id="moral" class="tab-content">
+                <div class="card-grid">
+                    <article class="card">
+                        <div class="card-tag">Akhlakul Karimah</div>
+                        <h3>Kejujuran &amp; Integritas</h3>
+                        <p>Meneladani perintah dalam QS. At-Taubah: 119 untuk selalu bertakwa dan menempatkan diri bersama orang-orang yang jujur dalam ucapan dan tindakan.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card-tag">Keteguhan Jiwa</div>
+                        <h3>Kesabaran &amp; Rasa Syukur</h3>
+                        <p>Memahami konsep dasar QS. Al-Baqarah: 153 tentang menjadikan shalat dan kesabaran sebagai penolong utama dalam menghadapi dinamika ujian hidup.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card-tag">Sosial &amp; Kemanusiaan</div>
+                        <h3>Kepedulian &amp; Empati Sosial</h3>
+                        <p>Prinsip keadilan sosial dalam QS. Al-Ma'un yang mengecam pengabaian anak yatim dan keengganan membantu sesama yang membutuhkan.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card-tag">Tanggung Jawab</div>
+                        <h3>Amanah &amp; Keadilan</h3>
+                        <p>Prinsip kepemimpinan dan penegakan hukum yang berlandaskan keadilan sesuai dengan petunjuk dalam QS. An-Nisa: 58.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- FITUR 6: KALENDER UMUM + HIJRIYAH -->
+            <section id="kalender" class="tab-content">
+                <div class="cal-shell">
+                    <div class="cal-banner">
+                        <div>
+                            <div class="cal-banner-today" id="cal-today-masehi">Rabu, 9 Desember 2026</div>
+                            <div class="cal-banner-hijri-sub" id="cal-today-hijri">Kalender Masehi &amp; Penanggalan Hijriyah</div>
+                        </div>
+                        <button class="back-btn" onclick="goToCurrentMonth()">Hari Ini</button>
+                    </div>
+
+                    <div class="cal-month-bar">
+                        <button class="cal-nav-btn" onclick="shiftCalendarMonth(-1)" title="Bulan Sebelumnya">&lsaquo;</button>
+                        <div class="cal-month-center">
+                            <div class="cal-month-masehi" id="cal-month-label">Desember 2026</div>
+                            <div class="cal-month-hijri-pair" id="cal-hijri-range-label">Hijriyah</div>
+                        </div>
+                        <button class="cal-nav-btn" onclick="shiftCalendarMonth(1)" title="Bulan Berikutnya">&rsaquo;</button>
+                    </div>
+
+                    <div class="cal-legend-strip">
+                        <span class="cal-legend-item"><span class="cal-dot" style="background: var(--dot-raya);"></span>Hari Raya / Hari Besar Islam</span>
+                        <span class="cal-legend-item"><span class="cal-dot" style="background: var(--dot-peristiwa);"></span>Peristiwa Penting Umat Islam</span>
+                        <span class="cal-legend-item"><span class="cal-dot" style="background: var(--dot-puasa);"></span>Puasa Sunnah</span>
+                    </div>
+
+                    <div class="cal-body">
+                        <div class="cal-weekdays">
+                            <div class="cal-weekday">Ahad</div>
+                            <div class="cal-weekday">Senin</div>
+                            <div class="cal-weekday">Selasa</div>
+                            <div class="cal-weekday">Rabu</div>
+                            <div class="cal-weekday">Kamis</div>
+                            <div class="cal-weekday is-friday">Jum'at</div>
+                            <div class="cal-weekday">Sabtu</div>
+                        </div>
+
+                        <div id="cal-days-grid" class="cal-days-grid"></div>
+
+                        <div class="cal-detail-section">
+                            <div class="cal-detail-header">
+                                <h3 id="cal-detail-heading">Keterangan Hari &amp; Peristiwa Penting</h3>
+                                <div class="cal-filter-pills">
+                                    <button id="filter-semua" class="cal-filter-btn active" onclick="setEventFilter('semua')">Semua</button>
+                                    <button id="filter-raya" class="cal-filter-btn" onclick="setEventFilter('raya')">Hari Raya</button>
+                                    <button id="filter-peristiwa" class="cal-filter-btn" onclick="setEventFilter('peristiwa')">Peristiwa Islam</button>
+                                    <button id="filter-puasa" class="cal-filter-btn" onclick="setEventFilter('puasa')">Puasa Sunnah</button>
+                                </div>
+                            </div>
+                            <div id="cal-events-list" class="cal-event-cards"></div>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- FITUR 7: ABOUT US -->
-        <section id="about" class="tab-content">
-            <div class="about-card">
-                <div class="card-tag">Tentang Platform</div>
-                <h2>About Us</h2>
-                <p>
-                    <strong>KWT (Knowledge of Wisdom and Tafsir)</strong> adalah website kajian dan digitalisasi Al-Qur'an yang menghadirkan pengetahuan keilmuan Al-Qur'an, mushaf digital, ragam tafsir, keterkaitan ayat dengan alam, pesan moral, serta kalender Hijriyah dalam satu ruang belajar yang tertata.
-                </p>
-                <p>
-                    Website ini dikelola oleh <strong>Kamiliyah Wahyuning Tiyas</strong> sebagai bagian dari pengembangan media pembelajaran dan tugas mata kuliah Digitalisasi Al-Qur'an.
-                </p>
-                <div class="about-meta">
-                    Pengelola: <strong>Kamiliyah Wahyuning Tiyas</strong> &bull; KWT (Knowledge of Wisdom and Tafsir)
+            <!-- FITUR 7: KOLEKSI SAYA -->
+            <section id="koleksi" class="tab-content">
+                <div class="collection-toolbar">
+                    <div class="collection-tabs">
+                        <button id="col-filter-all" class="cal-filter-btn active" onclick="setCollectionFilter('all')">Semua</button>
+                        <button id="col-filter-ayat" class="cal-filter-btn" onclick="setCollectionFilter('ayat')">Ayat</button>
+                        <button id="col-filter-tafsir" class="cal-filter-btn" onclick="setCollectionFilter('tafsir')">Tafsir</button>
+                        <button id="col-filter-tanggal" class="cal-filter-btn" onclick="setCollectionFilter('tanggal')">Tanggal Penting</button>
+                    </div>
+                    <button class="remove-item-btn" onclick="clearAllCollection()">Kosongkan Koleksi</button>
                 </div>
-            </div>
-        </section>
+                <div id="collection-list-container" class="collection-list"></div>
+            </section>
 
-    </main>
+            <!-- FITUR 8: ABOUT US -->
+            <section id="about" class="tab-content">
+                <div class="about-card">
+                    <div class="card-tag">Tentang Platform</div>
+                    <h2>About Us</h2>
+                    <p>
+                        <strong>KWT (Knowledge of Wisdom and Tafsir)</strong> adalah website kajian dan digitalisasi Al-Qur'an yang menghadirkan pengetahuan keilmuan Al-Qur'an, mushaf digital, ragam tafsir, keterkaitan ayat dengan alam, pesan moral, kalender Hijriyah, serta ruang koleksi pribadi dalam satu platform yang tertata.
+                    </p>
+                    <p>
+                        Website ini dikelola oleh <strong>Kamiliyah Wahyuning Tiyas</strong> sebagai bagian dari pengembangan media pembelajaran dan tugas mata kuliah Digitalisasi Al-Qur'an.
+                    </p>
+                    <div class="about-meta">
+                        Pengelola: <strong>Kamiliyah Wahyuning Tiyas</strong> &bull; KWT (Knowledge of Wisdom and Tafsir)
+                    </div>
+                </div>
+            </section>
 
-    <footer>
-        <p>&copy; 2026 KWT (Knowledge of Wisdom and Tafsir) &bull; Dikelola oleh Kamiliyah Wahyuning Tiyas.</p>
-    </footer>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 KWT (Knowledge of Wisdom and Tafsir) &bull; Dikelola oleh Kamiliyah Wahyuning Tiyas.</p>
+        </footer>
+    </div>
+
+    <!-- NAVBAR / MENU DI BAWAH DENGAN IKON & EMOJI -->
+    <nav class="bottom-navbar" aria-label="Menu Utama">
+        <ul class="nav-links">
+            <li class="nav-item"><button id="btn-pengetahuan" onclick="selectMenuTab('pengetahuan', this)"><span class="nav-emoji">📖</span><span>Pengetahuan Al-Qur'an</span></button></li>
+            <li class="nav-item"><button id="btn-mushaf" onclick="selectMenuTab('mushaf', this)"><span class="nav-emoji">📗</span><span>Mushaf Digital</span></button></li>
+            <li class="nav-item"><button id="btn-tafsir" onclick="selectMenuTab('tafsir', this)"><span class="nav-emoji">🕌</span><span>Tafsir</span></button></li>
+            <li class="nav-item"><button id="btn-alam" onclick="selectMenuTab('alam', this)"><span class="nav-emoji">🌿</span><span>Al-Qur'an &amp; Alam</span></button></li>
+            <li class="nav-item"><button id="btn-moral" onclick="selectMenuTab('moral', this)"><span class="nav-emoji">🤍</span><span>Pesan Moral</span></button></li>
+            <li class="nav-item"><button id="btn-kalender" onclick="selectMenuTab('kalender', this)"><span class="nav-emoji">🗓️</span><span>Kalender Hijriyah</span></button></li>
+            <li class="nav-item"><button id="btn-koleksi" onclick="selectMenuTab('koleksi', this)"><span class="nav-emoji">⭐</span><span>Koleksi Saya</span></button></li>
+            <li class="nav-item"><button id="btn-about" onclick="selectMenuTab('about', this)"><span class="nav-emoji">ℹ️</span><span>About Us</span></button></li>
+        </ul>
+    </nav>
 
     <script>
         const tabData = {
@@ -1390,7 +1834,11 @@
             },
             'kalender': {
                 title: "Kalender Umum & Hijriyah",
-                desc: "Kalender Masehi lengkap dengan tanggal Hijriyah kecil, penanda hari raya, peristiwa penting umat Islam, dan jadwal puasa sunnah."
+                desc: "Kalender Masehi lengkap dengan tanggal Hijriyah berangka Arab, penanda hari raya, peristiwa penting umat Islam, dan jadwal puasa sunnah."
+            },
+            'koleksi': {
+                title: "Koleksi Saya",
+                desc: "Simpan dan kelola ayat pilihan, catatan tafsir, serta tanggal penting yang Anda tandai."
             },
             'about': {
                 title: "About Us",
@@ -1398,12 +1846,241 @@
             }
         };
 
+        // --- MOTIVASI AYAT BERGANTIAN SETIAP KALI BUKA ---
+        const quranMotivations = [
+            {
+                ref: "QS. Al-Insyirah [94]: 6",
+                arabic: "إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+                translation: "“Sesungguhnya beserta kesulitan ada kemudahan.”",
+                note: "Setiap ujian membawa ruang lapang dan pertolongan; tetap melangkah dengan sabar dan ikhtiar terbaik."
+            },
+            {
+                ref: "QS. Ali 'Imran [3]: 139",
+                arabic: "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ",
+                translation: "“Janganlah kamu bersikap lemah dan janganlah (pula) bersedih hati, padahal kamulah orang-orang yang paling tinggi (derajatnya), jika kamu orang-orang yang beriman.”",
+                note: "Bangkitkan kembali semangat dan keyakinan diri ketika lelah menyapa perjalanan."
+            },
+            {
+                ref: "QS. Al-Baqarah [2]: 152",
+                arabic: "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ",
+                translation: "“Maka ingatlah kepada-Ku, Aku pun akan ingat kepadamu. Bersyukurlah kepada-Ku dan janganlah kamu ingkar kepada-Ku.”",
+                note: "Mengingat Allah menenangkan hati dan menumbuhkan syukur atas nikmat yang sering terlewat."
+            },
+            {
+                ref: "QS. At-Talaq [65]: 3",
+                arabic: "وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",
+                translation: "“Dan barangsiapa bertawakal kepada Allah, niscaya Allah akan mencukupkan (keperluan)nya.”",
+                note: "Setelah usaha maksimal dilakukan, serahkan hasil terbaiknya kepada Yang Maha Mengatur segala urusan."
+            },
+            {
+                ref: "QS. Ar-Ra'd [13]: 28",
+                arabic: "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+                translation: "“Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram.”",
+                note: "Jeda sejenak untuk berdzikir dan membaca ayat-Nya menjadi peneduh di tengah padatnya hari."
+            },
+            {
+                ref: "QS. Al-Mujadilah [58]: 11",
+                arabic: "يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنْكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ",
+                translation: "“Allah akan meninggikan orang-orang yang beriman di antaramu dan orang-orang yang diberi ilmu beberapa derajat.”",
+                note: "Teruslah menuntut ilmu dan memperbaiki diri; setiap langkah belajar bernilai tinggi di sisi-Nya."
+            }
+        ];
+
+        let motivationIndex = 0;
+
+        function initRotatingMotivation() {
+            const storageKey = 'kwt_motivation_idx';
+            const lastIdx = parseInt(localStorage.getItem(storageKey) || '-1', 10);
+            motivationIndex = (lastIdx + 1) % quranMotivations.length;
+            localStorage.setItem(storageKey, String(motivationIndex));
+            renderMotivationCard();
+        }
+
+        function renderMotivationCard() {
+            const item = quranMotivations[motivationIndex];
+            document.getElementById('motivation-ref').innerText = item.ref;
+            document.getElementById('motivation-arabic').innerText = item.arabic;
+            document.getElementById('motivation-translation').innerText = item.translation;
+            document.getElementById('motivation-note').innerText = item.note;
+        }
+
+        function cycleMotivation() {
+            motivationIndex = (motivationIndex + 1) % quranMotivations.length;
+            localStorage.setItem('kwt_motivation_idx', String(motivationIndex));
+            renderMotivationCard();
+        }
+
+        function openWelcomeScreen() {
+            stopAutoScroll();
+            document.getElementById('main-app-shell').classList.remove('active');
+            document.getElementById('welcome-screen').classList.remove('hidden');
+            document.querySelectorAll('.nav-item button').forEach(btn => btn.classList.remove('active'));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function enterMainMenu(tabId = 'pengetahuan') {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('main-app-shell').classList.add('active');
+            const btn = document.getElementById(`btn-${tabId}`);
+            switchTab(tabId, btn);
+        }
+
+        function selectMenuTab(tabId, btnEl) {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('main-app-shell').classList.add('active');
+            switchTab(tabId, btnEl);
+        }
+
+        // --- KOLEKSI SAYA (AYAT, TAFSIR, TANGGAL PENTING) ---
+        const COLLECTION_STORAGE_KEY = 'kwt_user_collection_v1';
+        let userCollection = [];
+        let activeCollectionFilter = 'all';
+
+        function loadCollectionFromStorage() {
+            try {
+                const raw = localStorage.getItem(COLLECTION_STORAGE_KEY);
+                userCollection = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(userCollection)) userCollection = [];
+            } catch (e) {
+                userCollection = [];
+            }
+        }
+
+        function saveCollectionToStorage() {
+            try {
+                localStorage.setItem(COLLECTION_STORAGE_KEY, JSON.stringify(userCollection));
+            } catch (e) {}
+        }
+
+        function isItemSaved(id) {
+            return userCollection.some(item => item.id === id);
+        }
+
+        function toggleCollectionEntry(entry, triggerBtn) {
+            const idx = userCollection.findIndex(item => item.id === entry.id);
+            if (idx >= 0) {
+                userCollection.splice(idx, 1);
+            } else {
+                userCollection.unshift({ ...entry, savedAt: new Date().toISOString() });
+            }
+            saveCollectionToStorage();
+            renderCollectionList();
+            if (triggerBtn) {
+                const nowSaved = isItemSaved(entry.id);
+                if (entry.type === 'ayat') {
+                    triggerBtn.innerText = nowSaved ? '★ Tersimpan' : '☆ Simpan Ayat';
+                } else if (entry.type === 'tafsir') {
+                    triggerBtn.innerText = nowSaved ? '★ Tersimpan' : '☆ Simpan Tafsir';
+                } else if (entry.type === 'tanggal') {
+                    triggerBtn.innerText = nowSaved ? '★ Tersimpan' : '☆ Simpan Tanggal';
+                }
+                triggerBtn.classList.toggle('saved', nowSaved);
+            }
+        }
+
+        function saveCurrentAyat(surahNomor, surahNamaLatin, ayatObj, btnEl) {
+            const id = `ayat-${surahNomor}-${ayatObj.nomorAyat}`;
+            toggleCollectionEntry({
+                id,
+                type: 'ayat',
+                title: `QS. ${surahNamaLatin} (${surahNomor}): ${ayatObj.nomorAyat}`,
+                arabic: ayatObj.teksArab,
+                desc: ayatObj.teksIndonesia || ayatObj.teksLatin || ''
+            }, btnEl);
+        }
+
+        function saveTafsirItem(id, title, tag, desc, btnEl) {
+            toggleCollectionEntry({
+                id,
+                type: 'tafsir',
+                title: `${title} (${tag})`,
+                arabic: '',
+                desc
+            }, btnEl);
+        }
+
+        function saveCalendarDateItem(dateKey, dateLabel, hijriLabel, title, desc, btnEl) {
+            const id = `tanggal-${dateKey}-${title.slice(0, 28)}`;
+            toggleCollectionEntry({
+                id,
+                type: 'tanggal',
+                title: `${title} — ${dateLabel}`,
+                arabic: '',
+                desc: `${hijriLabel} • ${desc}`
+            }, btnEl);
+        }
+
+        function removeCollectionItem(id) {
+            userCollection = userCollection.filter(item => item.id !== id);
+            saveCollectionToStorage();
+            renderCollectionList();
+            if (currentSurahDetail) renderAyatList();
+        }
+
+        function clearAllCollection() {
+            userCollection = [];
+            saveCollectionToStorage();
+            renderCollectionList();
+            if (currentSurahDetail) renderAyatList();
+        }
+
+        function setCollectionFilter(filterName) {
+            activeCollectionFilter = filterName;
+            document.querySelectorAll('#koleksi .cal-filter-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById(`col-filter-${filterName}`);
+            if (activeBtn) activeBtn.classList.add('active');
+            renderCollectionList();
+        }
+
+        function renderCollectionList() {
+            const container = document.getElementById('collection-list-container');
+            if (!container) return;
+
+            const filtered = activeCollectionFilter === 'all'
+                ? userCollection
+                : userCollection.filter(item => item.type === activeCollectionFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-collection-box">
+                        <p>Belum ada item tersimpan pada kategori ini. Anda dapat menyimpan ayat dari Mushaf Digital, tafsir dari menu Tafsir, atau tanggal penting dari Kalender Hijriyah.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const typeLabelMap = {
+                ayat: 'Ayat Tersimpan',
+                tafsir: 'Tafsir Tersimpan',
+                tanggal: 'Tanggal Penting'
+            };
+
+            container.innerHTML = filtered.map(item => `
+                <article class="collection-item-card">
+                    <div class="collection-item-top">
+                        <span class="collection-type-tag">${typeLabelMap[item.type] || 'Koleksi'}</span>
+                        <button class="remove-item-btn" onclick="removeCollectionItem('${item.id}')">Hapus</button>
+                    </div>
+                    <div class="collection-title">${item.title}</div>
+                    ${item.arabic ? `<div class="collection-arabic">${item.arabic}</div>` : ''}
+                    <p class="collection-desc">${item.desc}</p>
+                </article>
+            `).join('');
+        }
+
+        // --- KALENDER UMUM + HIJRIYAH ANGKA ARAB ---
         const masehiMonthNames = [
             "Januari", "Februari", "Maret", "April", "Mei", "Juni",
             "Juli", "Agustus", "September", "Oktober", "November", "Desember"
         ];
 
         const indoDayNames = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jum'at", "Sabtu"];
+
+        const arabicIndicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+        function toArabicDigits(value) {
+            return String(value).replace(/\d/g, d => arabicIndicDigits[parseInt(d, 10)]);
+        }
 
         function getHijriParts(dateObj) {
             try {
@@ -1435,85 +2112,85 @@
             "1-1": {
                 category: "raya",
                 badge: "Hari Besar Islam",
-                title: "Tahun Baru Islam (1 Muharram)",
+                title: "Tahun Baru Islam (١ Muharram)",
                 desc: "Awal tahun penanggalan Hijriyah yang menandai momentum hijrah Rasulullah SAW dan pembaharuan tekad keimanan."
             },
             "1-10": {
                 category: "peristiwa",
                 badge: "Peristiwa Islam",
-                title: "Hari Asyura (10 Muharram)",
+                title: "Hari Asyura (١٠ Muharram)",
                 desc: "Hari bersejarah dalam tradisi Islam yang dianjurkan untuk diisi dengan puasa sunnah Asyura dan amal kebaikan."
             },
             "3-12": {
                 category: "peristiwa",
                 badge: "Peristiwa Islam",
-                title: "Maulid Nabi Muhammad SAW (12 Rabiul Awal)",
+                title: "Maulid Nabi Muhammad SAW (١٢ Rabiul Awal)",
                 desc: "Hari lahir Nabi Muhammad SAW sebagai rahmat bagi seluruh alam; momentum meneladani akhlak, kejujuran, dan kasih sayang beliau."
             },
             "7-27": {
                 category: "peristiwa",
                 badge: "Peristiwa Islam",
-                title: "Isra Mi'raj Nabi Muhammad SAW (27 Rajab)",
+                title: "Isra Mi'raj Nabi Muhammad SAW (٢٧ Rajab)",
                 desc: "Perjalanan malam Rasulullah SAW dari Masjidil Haram ke Masjidil Aqsa dan naik ke langit hingga Sidratul Muntaha, peristiwa ditetapkannya shalat lima waktu."
             },
             "8-15": {
                 category: "peristiwa",
                 badge: "Peristiwa Islam",
-                title: "Nisfu Syaban (15 Syaban)",
+                title: "Nisfu Syaban (١٥ Syaban)",
                 desc: "Pertengahan bulan Syaban yang menjadi waktu muhasabah diri dan persiapan ruhani menyambut bulan Ramadan."
             },
             "9-1": {
                 category: "peristiwa",
                 badge: "Peristiwa Islam",
-                title: "Awal Bulan Ramadan (1 Ramadan)",
+                title: "Awal Bulan Ramadan (١ Ramadan)",
                 desc: "Dimulainya ibadah puasa wajib sebulan penuh bagi umat Islam serta memperbanyak tilawah Al-Qur'an dan ibadah malam."
             },
             "9-17": {
                 category: "peristiwa",
                 badge: "Peristiwa Islam",
-                title: "Nuzulul Qur'an (17 Ramadan)",
+                title: "Nuzulul Qur'an (١٧ Ramadan)",
                 desc: "Peringatan turunnya wahyu pertama Al-Qur'an kepada Nabi Muhammad SAW sebagai pedoman hidup umat manusia."
             },
             "10-1": {
                 category: "raya",
                 badge: "Hari Raya",
-                title: "Hari Raya Idulfitri (1 Syawal)",
+                title: "Hari Raya Idulfitri (١ Syawal)",
                 desc: "Hari kemenangan umat Islam setelah menunaikan puasa Ramadan, dirayakan dengan shalat Idulfitri, takbir, dan saling memaafkan."
             },
             "12-8": {
                 category: "peristiwa",
                 badge: "Peristiwa Islam",
-                title: "Hari Tarwiyah (8 Zulhijah)",
+                title: "Hari Tarwiyah (٨ Zulhijah)",
                 desc: "Hari persiapan jamaah haji menuju Mina sekaligus hari utama untuk berpuasa sunnah bagi yang tidak sedang berhaji."
             },
             "12-9": {
                 category: "peristiwa",
                 badge: "Peristiwa Islam",
-                title: "Hari Arafah (9 Zulhijah)",
+                title: "Hari Arafah (٩ Zulhijah)",
                 desc: "Hari wukuf di Padang Arafah bagi jamaah haji dan puasa sunnah Arafah bagi kaum muslimin yang tidak berhaji."
             },
             "12-10": {
                 category: "raya",
                 badge: "Hari Raya",
-                title: "Hari Raya Iduladha (10 Zulhijah)",
+                title: "Hari Raya Iduladha (١٠ Zulhijah)",
                 desc: "Hari raya kurban yang memperingati keteladanan Nabi Ibrahim AS dan Nabi Ismail AS serta memperkuat kepedulian sosial."
             },
             "12-11": {
                 category: "raya",
                 badge: "Hari Tasyrik",
-                title: "Hari Tasyrik Pertama (11 Zulhijah)",
+                title: "Hari Tasyrik Pertama (١١ Zulhijah)",
                 desc: "Hari Tasyrik yang diharamkan berpuasa dan dianjurkan memperbanyak dzikir, takbir, serta berbagi daging kurban."
             },
             "12-12": {
                 category: "raya",
                 badge: "Hari Tasyrik",
-                title: "Hari Tasyrik Kedua (12 Zulhijah)",
+                title: "Hari Tasyrik Kedua (١٢ Zulhijah)",
                 desc: "Hari Tasyrik lanjutan; batas Nafar Awal bagi jamaah haji yang meninggalkan Mina sebelum matahari terbenam."
             },
             "12-13": {
                 category: "raya",
                 badge: "Hari Tasyrik",
-                title: "Hari Tasyrik Ketiga (13 Zulhijah)",
+                title: "Hari Tasyrik Ketiga (١٣ Zulhijah)",
                 desc: "Hari Tasyrik terakhir sekaligus batas Nafar Tsani bagi jamaah haji."
             }
         };
@@ -1537,8 +2214,8 @@
                 entries.push({
                     category: "puasa",
                     badge: "Puasa Sunnah",
-                    title: `Puasa Sunnah Ayyamul Bidh (${h.day} ${hijriMonthNamesIndo[h.month - 1] || ""})`,
-                    desc: "Puasa sunnah pertengahan bulan Hijriyah (tanggal 13, 14, dan 15) yang sangat dianjurkan dalam sunnah Rasulullah SAW."
+                    title: `Puasa Sunnah Ayyamul Bidh (${toArabicDigits(h.day)} ${hijriMonthNamesIndo[h.month - 1] || ""})`,
+                    desc: "Puasa sunnah pertengahan bulan Hijriyah (tanggal ١٣, ١٤, dan ١٥) yang sangat dianjurkan dalam sunnah Rasulullah SAW."
                 });
             }
 
@@ -1572,7 +2249,7 @@
         function formatHijriFullDate(d) {
             const h = getHijriParts(d);
             const hName = hijriMonthNamesIndo[h.month - 1] || "";
-            return `${h.day} ${hName} ${h.year} H`;
+            return `${toArabicDigits(h.day)} ${hName} ${toArabicDigits(h.year)} H`;
         }
 
         function initCalendar() {
@@ -1602,7 +2279,7 @@
 
         function setEventFilter(filterName) {
             activeEventFilter = filterName;
-            document.querySelectorAll('.cal-filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('#kalender .cal-filter-btn').forEach(btn => btn.classList.remove('active'));
             const activeBtn = document.getElementById(`filter-${filterName}`);
             if (activeBtn) activeBtn.classList.add('active');
             renderCalendarEventsPanel();
@@ -1621,8 +2298,8 @@
 
             document.getElementById('cal-hijri-range-label').innerText =
                 hStartName === hEndName
-                    ? `${hStartName} ${hStart.year} H`
-                    : `${hStartName} – ${hEndName} ${hEnd.year} H`;
+                    ? `${hStartName} ${toArabicDigits(hStart.year)} H`
+                    : `${hStartName} – ${hEndName} ${toArabicDigits(hEnd.year)} H`;
 
             const grid = document.getElementById('cal-days-grid');
             grid.innerHTML = '';
@@ -1690,7 +2367,7 @@
 
             cell.innerHTML = `
                 <div class="cal-cell-top">
-                    <span class="cal-hijri-small">${h.day}</span>
+                    <span class="cal-hijri-small">${toArabicDigits(h.day)}</span>
                     <span class="cal-masehi-num">${dObj.getDate()}</span>
                 </div>
                 <div class="cal-dots-row">${dotsHtml}</div>
@@ -1705,33 +2382,51 @@
             const [sy, sm, sd] = selectedDateKey.split('-').map(Number);
             const selectedDateObj = new Date(sy, sm - 1, sd);
             const selectedEntries = getEntriesForDate(selectedDateObj);
+            const selectedDateLabel = formatIndoFullDate(selectedDateObj);
+            const selectedHijriLabel = formatHijriFullDate(selectedDateObj);
 
-            headingEl.innerText = `Keterangan: ${formatIndoFullDate(selectedDateObj)} (${formatHijriFullDate(selectedDateObj)})`;
+            headingEl.innerText = `Keterangan: ${selectedDateLabel} (${selectedHijriLabel})`;
 
             const cardsHtml = [];
 
             if (selectedEntries.length > 0) {
                 selectedEntries.forEach(ev => {
+                    const saveId = `tanggal-${selectedDateKey}-${ev.title.slice(0, 28)}`;
+                    const alreadySaved = isItemSaved(saveId);
+                    const safeTitle = ev.title.replace(/'/g, "\\'");
+                    const safeDesc = ev.desc.replace(/'/g, "\\'");
                     cardsHtml.push(`
                         <div class="cal-event-card type-${ev.category} selected-focus">
                             <div class="cal-event-meta">
-                                <span>Tanggal Dipilih &bull; ${formatHijriFullDate(selectedDateObj)}</span>
+                                <span>Tanggal Dipilih &bull; ${selectedHijriLabel}</span>
                                 <span class="cal-badge-type">${ev.badge}</span>
                             </div>
                             <div class="cal-event-title">${ev.title}</div>
                             <div class="cal-event-desc">${ev.desc}</div>
+                            <div class="cal-event-footer-action">
+                                <button class="save-mini-btn ${alreadySaved ? 'saved' : ''}" onclick="saveCalendarDateItem('${selectedDateKey}', '${selectedDateLabel}', '${selectedHijriLabel}', '${safeTitle}', '${safeDesc}', this)">
+                                    ${alreadySaved ? '★ Tersimpan' : '☆ Simpan Tanggal'}
+                                </button>
+                            </div>
                         </div>
                     `);
                 });
             } else {
+                const saveId = `tanggal-${selectedDateKey}-Catatan Tanggal`;
+                const alreadySaved = isItemSaved(saveId);
                 cardsHtml.push(`
                     <div class="cal-event-card selected-focus">
                         <div class="cal-event-meta">
-                            <span>Tanggal Dipilih &bull; ${formatHijriFullDate(selectedDateObj)}</span>
+                            <span>Tanggal Dipilih &bull; ${selectedHijriLabel}</span>
                             <span class="cal-badge-type">Penanggalan</span>
                         </div>
-                        <div class="cal-event-title">Hari Biasa pada Kalender Masehi &amp; Hijriyah</div>
-                        <div class="cal-event-desc">Tidak tercatat hari raya, peristiwa besar, atau jadwal puasa sunnah khusus pada tanggal ini. Lihat daftar peristiwa sepanjang bulan di bawah.</div>
+                        <div class="cal-event-title">Catatan Tanggal: ${selectedDateLabel}</div>
+                        <div class="cal-event-desc">Tanggal pada kalender Masehi dan Hijriyah. Anda tetap dapat menyimpannya ke Koleksi Saya.</div>
+                        <div class="cal-event-footer-action">
+                            <button class="save-mini-btn ${alreadySaved ? 'saved' : ''}" onclick="saveCalendarDateItem('${selectedDateKey}', '${selectedDateLabel}', '${selectedHijriLabel}', 'Catatan Tanggal', 'Tanggal pada kalender Masehi dan Hijriyah.', this)">
+                                ${alreadySaved ? '★ Tersimpan' : '☆ Simpan Tanggal'}
+                            </button>
+                        </div>
                     </div>
                 `);
             }
@@ -1741,6 +2436,8 @@
                 const dObj = new Date(viewYear, viewMonth, day);
                 const dayKey = formatDateKey(dObj);
                 const dayEntries = getEntriesForDate(dObj);
+                const dayIndoLabel = formatIndoFullDate(dObj);
+                const dayHijriLabel = formatHijriFullDate(dObj);
 
                 dayEntries.forEach(ev => {
                     if (activeEventFilter !== 'semua' && ev.category !== activeEventFilter) return;
@@ -1749,7 +2446,7 @@
                     cardsHtml.push(`
                         <div class="cal-event-card type-${ev.category}">
                             <div class="cal-event-meta">
-                                <span>${formatIndoFullDate(dObj)} &bull; ${formatHijriFullDate(dObj)}</span>
+                                <span>${dayIndoLabel} &bull; ${dayHijriLabel}</span>
                                 <span class="cal-badge-type">${ev.badge}</span>
                             </div>
                             <div class="cal-event-title">${ev.title}</div>
@@ -1782,8 +2479,13 @@
             if (tabId === 'mushaf' && allSurahData.length === 0) {
                 fetchSurahList();
             }
+            if (tabId === 'koleksi') {
+                renderCollectionList();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        // --- MUSHAF DIGITAL & MUROTTAL SYAIKH MISHARY RASHID ALAFASY ---
         let allSurahData = [];
         let currentSurahDetail = null;
         let latinEnabled = true;
@@ -1933,8 +2635,10 @@
             ayatContainer.className = tajwidEnabled ? 'tajwid-active' : '';
             ayatContainer.innerHTML = '';
 
-            currentSurahDetail.ayat.forEach(ayat => {
+            currentSurahDetail.ayat.forEach((ayat, index) => {
                 const ayahAudio = getAlafasyAyahUrl(currentSurahDetail.nomor, ayat);
+                const saveId = `ayat-${currentSurahDetail.nomor}-${ayat.nomorAyat}`;
+                const saved = isItemSaved(saveId);
                 const latinHtml = latinEnabled && ayat.teksLatin
                     ? `<div class="ayat-latin">${ayat.teksLatin}</div>`
                     : '';
@@ -1947,7 +2651,12 @@
                 ayatEl.innerHTML = `
                     <div class="ayat-header">
                         <span class="ayat-number-badge">Ayat ${ayat.nomorAyat}</span>
-                        <button class="play-ayat-btn" onclick="playAyatAudio('${ayahAudio}', ${ayat.nomorAyat})">Putar (Alafasy)</button>
+                        <div class="ayat-header-actions">
+                            <button class="play-ayat-btn" onclick="playAyatAudio('${ayahAudio}', ${ayat.nomorAyat})">Putar (Alafasy)</button>
+                            <button class="save-mini-btn ${saved ? 'saved' : ''}" onclick="saveCurrentAyat(${currentSurahDetail.nomor}, '${currentSurahDetail.namaLatin.replace(/'/g, "\\'")}', currentSurahDetail.ayat[${index}], this)">
+                                ${saved ? '★ Tersimpan' : '☆ Simpan Ayat'}
+                            </button>
+                        </div>
                     </div>
                     <div class="ayat-arabic">${formatArabicDisplay(ayat.teksArab)}</div>
                     ${latinHtml}
@@ -2067,7 +2776,9 @@
             document.getElementById('surah-list-view').style.display = 'block';
         }
 
+        loadCollectionFromStorage();
         initCalendar();
+        initRotatingMotivation();
     </script>
 </body>
 </html>
