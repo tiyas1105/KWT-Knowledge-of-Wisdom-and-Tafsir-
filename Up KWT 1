@@ -36,6 +36,8 @@
             --dot-raya: #B88446;
             --dot-peristiwa: #264638;
             --dot-puasa: #2F7D63;
+            --hafalan-error-blue: #1D4ED8;
+            --hafalan-error-bg: #EFF6FF;
         }
 
         * {
@@ -49,8 +51,8 @@
             color: var(--text-dark);
             font-family: var(--font-main);
             line-height: 1.65;
-            padding-top: 74px;
-            padding-bottom: 108px;
+            padding-top: 118px;
+            padding-bottom: 48px;
             position: relative;
             overflow-x: hidden;
         }
@@ -146,23 +148,27 @@
             to { transform: rotate(360deg); }
         }
 
-        /* --- TOP BRAND HEADER --- */
-        .topbar {
+        /* --- TOP NAVBAR WITH EMOTICONS --- */
+        .top-navbar {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
-            height: 64px;
-            background: rgba(250, 246, 240, 0.92);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-subtle);
-            z-index: 950;
+            background: rgba(250, 246, 240, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-strong);
+            box-shadow: 0 4px 18px rgba(30, 41, 37, 0.06);
+            z-index: 1000;
+            padding: 8px 4%;
+        }
+
+        .top-brand-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 5%;
             gap: 12px;
+            margin-bottom: 6px;
         }
 
         .brand-logo {
@@ -173,23 +179,23 @@
         }
 
         .brand-logo .logo-badge {
-            width: 38px;
-            height: 38px;
+            width: 34px;
+            height: 34px;
             background-color: var(--primary-dark);
             color: var(--accent-gold-light);
-            border-radius: 9px;
+            border-radius: 8px;
             border: 1px solid rgba(184, 132, 70, 0.45);
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            font-size: 0.88rem;
+            font-size: 0.82rem;
             letter-spacing: 0.4px;
             flex-shrink: 0;
         }
 
         .brand-title {
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             font-weight: 700;
             color: var(--primary-dark);
             line-height: 1.2;
@@ -200,31 +206,17 @@
             border: 1px solid var(--border-strong);
             color: var(--primary-dark);
             font-family: var(--font-main);
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 600;
-            padding: 6px 12px;
+            padding: 5px 11px;
             border-radius: 8px;
             cursor: pointer;
             transition: background-color 0.2s ease;
+            white-space: nowrap;
         }
 
         .welcome-shortcut-btn:hover {
             background: var(--bg-sand-soft);
-        }
-
-        /* --- BOTTOM NAVBAR / MENU DOCK --- */
-        .bottom-navbar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: rgba(250, 246, 240, 0.96);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-top: 1px solid var(--border-strong);
-            box-shadow: 0 -6px 24px rgba(30, 41, 37, 0.08);
-            z-index: 1000;
-            padding: 8px 3%;
         }
 
         .nav-links {
@@ -234,9 +226,10 @@
             overflow-x: auto;
             scrollbar-width: none;
             justify-content: flex-start;
+            padding-bottom: 2px;
         }
 
-        @media (min-width: 960px) {
+        @media (min-width: 1024px) {
             .nav-links {
                 justify-content: center;
             }
@@ -249,14 +242,14 @@
         .nav-item button {
             background: transparent;
             border: 1px solid transparent;
-            padding: 8px 13px;
+            padding: 7px 12px;
             font-family: var(--font-main);
-            font-size: 0.82rem;
+            font-size: 0.81rem;
             font-weight: 600;
             color: var(--text-muted);
-            border-radius: 10px;
+            border-radius: 9px;
             cursor: pointer;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
             white-space: nowrap;
             display: inline-flex;
             align-items: center;
@@ -279,9 +272,9 @@
             border-color: var(--primary-dark);
         }
 
-        /* --- WELCOME MOTIVATION SCREEN (AWAL BUKA WEBSITE) --- */
+        /* --- WELCOME MOTIVATION SCREEN --- */
         .welcome-screen {
-            min-height: calc(100vh - 190px);
+            min-height: calc(100vh - 180px);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -392,7 +385,7 @@
             background: var(--bg-sand-soft);
         }
 
-        /* --- MAIN APP SHELL (SETELAH MASUK MENU) --- */
+        /* --- MAIN APP SHELL --- */
         .main-app-shell {
             display: none;
         }
@@ -402,7 +395,7 @@
         }
 
         .hero {
-            padding: 28px 5% 18px;
+            padding: 24px 5% 16px;
             text-align: center;
             max-width: 860px;
             margin: 0 auto;
@@ -410,7 +403,7 @@
 
         .hero h1 {
             font-family: var(--font-display);
-            font-size: 2.5rem;
+            font-size: 2.45rem;
             color: var(--primary-dark);
             font-weight: 700;
             line-height: 1.15;
@@ -421,20 +414,20 @@
             width: 64px;
             height: 2px;
             background-color: var(--accent-gold);
-            margin: 0 auto 14px;
+            margin: 0 auto 12px;
         }
 
         .hero p {
             color: var(--text-muted);
-            font-size: 0.98rem;
-            max-width: 660px;
+            font-size: 0.96rem;
+            max-width: 680px;
             margin: 0 auto;
         }
 
         .container {
             max-width: 1180px;
             margin: 0 auto;
-            padding: 14px 5% 48px;
+            padding: 12px 5% 48px;
         }
 
         .tab-content {
@@ -451,14 +444,14 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* --- ULUMUL QUR'AN SECTION --- */
+        /* --- ULUMUL QUR'AN --- */
         .ulum-intro-box {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-left: 4px solid var(--primary-dark);
             border-radius: 12px;
             padding: 24px;
-            margin-top: 12px;
+            margin-top: 10px;
             margin-bottom: 22px;
         }
 
@@ -566,7 +559,45 @@
             border-color: var(--primary-dark);
         }
 
-        /* --- MUSHAF DIGITAL --- */
+        /* --- MUSHAF DIGITAL (SURAH & JUZ) --- */
+        .mushaf-mode-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 12px 16px;
+        }
+
+        .mode-switch-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .mode-switch-btn {
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--primary-dark);
+            font-family: var(--font-main);
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .mode-switch-btn.active {
+            background: var(--primary-dark);
+            color: #FFFDF9;
+            border-color: var(--primary-dark);
+        }
+
         .mushaf-controls {
             display: flex;
             gap: 14px;
@@ -904,13 +935,190 @@
             color: var(--text-dark);
         }
 
-        /* --- KALENDER UMUM + HIJRIYAH ANGKA ARAB --- */
+        /* --- FITUR HAFALAN QUR'AN --- */
+        .hafalan-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-top: 3px solid var(--primary-dark);
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .hafalan-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .hafalan-input-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+
+        .hafalan-input-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .hafalan-ayat-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 12px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .hafalan-ayat-card.is-error-blue {
+            background: var(--hafalan-error-bg);
+            border-color: var(--hafalan-error-blue);
+            border-left: 5px solid var(--hafalan-error-blue);
+        }
+
+        .hafalan-blank-placeholder {
+            background: var(--bg-sand-soft);
+            border: 1px dashed var(--border-strong);
+            color: var(--text-muted);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        .hafalan-revealed-arabic {
+            font-family: var(--font-quran);
+            font-size: 1.85rem;
+            line-height: 2.2;
+            text-align: right;
+            direction: rtl;
+            color: var(--primary-dark);
+            margin-top: 10px;
+        }
+
+        .hafalan-error-badge {
+            display: inline-block;
+            background: var(--hafalan-error-blue);
+            color: #FFFFFF;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .hafalan-error-text-blue {
+            color: var(--hafalan-error-blue);
+            font-size: 0.86rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        /* --- JADWAL SHOLAT --- */
+        .prayer-standalone-shell {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-top: 3px solid var(--primary-dark);
+            border-radius: 14px;
+            padding: 22px;
+            max-width: 960px;
+            margin: 12px auto 0;
+        }
+
+        .prayer-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .prayer-header-bar h3 {
+            font-family: var(--font-display);
+            font-size: 1.55rem;
+            color: var(--primary-dark);
+        }
+
+        .location-bar-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .prayer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .prayer-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-top: 3px solid var(--primary-dark);
+            border-radius: 10px;
+            padding: 13px 15px;
+        }
+
+        .prayer-card.sunnah {
+            border-top-color: var(--dot-puasa);
+        }
+
+        .prayer-card.ramadan {
+            border-top-color: var(--accent-gold);
+            background: #FDF8F0;
+        }
+
+        .prayer-name {
+            font-weight: 700;
+            font-size: 0.94rem;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .prayer-main-time {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 6px;
+        }
+
+        .prayer-sub-meta {
+            font-size: 0.79rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .ramadan-banner-box {
+            background: #FAF3E6;
+            border: 1px solid var(--accent-gold-light);
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+        }
+
+        .ramadan-banner-box h4 {
+            font-size: 0.92rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        /* --- KALENDER UMUM + HIJRIYAH + PASARAN (GRID MENYATU & LURUS) --- */
         .cal-shell {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: 14px;
             overflow: hidden;
-            max-width: 920px;
+            max-width: 960px;
             margin: 12px auto 0;
         }
 
@@ -1020,17 +1228,28 @@
 
         .cal-weekdays {
             display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 6px;
-            margin-bottom: 8px;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 0;
+            margin-bottom: 0;
             text-align: center;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-bottom: none;
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
         }
 
         .cal-weekday {
             font-size: 0.76rem;
             font-weight: 700;
             color: var(--text-muted);
-            padding: 6px 0;
+            padding: 8px 4px;
+            border-right: 1px solid var(--border-subtle);
+            white-space: nowrap;
+        }
+
+        .cal-weekday:last-child {
+            border-right: none;
         }
 
         .cal-weekday.is-friday {
@@ -1039,53 +1258,59 @@
 
         .cal-days-grid {
             display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 7px;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 0;
+            border-top: 1px solid var(--border-subtle);
+            border-left: 1px solid var(--border-subtle);
+            border-radius: 0 0 10px 10px;
+            overflow: hidden;
+            background: var(--bg-card);
         }
 
         .cal-cell {
-            min-height: 70px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 6px 7px;
+            min-height: 76px;
+            background: var(--bg-card);
+            border-right: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            border-radius: 0;
+            padding: 6px 6px 5px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             cursor: pointer;
-            transition: border-color 0.15s ease, background-color 0.15s ease;
+            transition: background-color 0.15s ease;
+            min-width: 0;
         }
 
         .cal-cell:hover {
-            border-color: var(--primary-medium);
-            background: var(--bg-card);
+            background: var(--bg-surface);
         }
 
         .cal-cell.is-other-month {
-            background: rgba(234, 224, 208, 0.35);
-            opacity: 0.52;
+            background: rgba(234, 224, 208, 0.28);
+            opacity: 0.56;
         }
 
         .cal-cell.is-today {
-            border: 1.5px solid var(--primary-dark);
             background: #F3ECE0;
+            box-shadow: inset 0 0 0 1.5px var(--primary-dark);
         }
 
         .cal-cell.is-selected {
             background: var(--primary-dark);
-            border-color: var(--primary-dark);
         }
 
         .cal-cell-top {
             display: flex;
-            align-items: flex-start;
+            align-items: baseline;
             justify-content: space-between;
-            gap: 4px;
+            gap: 2px;
+            width: 100%;
         }
 
         .cal-hijri-small {
             font-family: var(--font-quran);
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 700;
             color: var(--accent-gold);
             line-height: 1.1;
@@ -1111,13 +1336,29 @@
             color: #FFFDF9;
         }
 
+        .cal-pasaran-label {
+            font-size: 0.71rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.15;
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cal-cell.is-selected .cal-pasaran-label {
+            color: var(--accent-gold-light);
+        }
+
         .cal-dots-row {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 4px;
-            min-height: 10px;
-            margin-top: 4px;
+            min-height: 9px;
+            margin-top: 2px;
         }
 
         .cal-cell-dot {
@@ -1373,9 +1614,14 @@
             text-align: center;
             font-size: 0.85rem;
             color: var(--text-muted);
+            margin-top: 24px;
         }
 
         @media (max-width: 768px) {
+            body {
+                padding-top: 126px;
+            }
+
             .hero h1 {
                 font-size: 2rem;
             }
@@ -1389,25 +1635,29 @@
             }
 
             .cal-body {
-                padding: 12px 12px 18px;
+                padding: 12px 10px 18px;
             }
 
-            .cal-days-grid {
-                gap: 4px;
+            .cal-weekday {
+                font-size: 0.68rem;
+                padding: 7px 2px;
             }
 
             .cal-cell {
-                min-height: 58px;
-                padding: 5px;
-                border-radius: 8px;
+                min-height: 64px;
+                padding: 5px 4px;
             }
 
             .cal-hijri-small {
-                font-size: 0.8rem;
+                font-size: 0.76rem;
             }
 
             .cal-masehi-num {
                 font-size: 1.08rem;
+            }
+
+            .cal-pasaran-label {
+                font-size: 0.64rem;
             }
 
             .cal-cell-dot {
@@ -1438,14 +1688,28 @@
         </svg>
     </div>
 
-    <!-- HEADER ATAS -->
-    <header class="topbar">
-        <a href="#" class="brand-logo" onclick="openWelcomeScreen(); return false;">
-            <div class="logo-badge">KWT</div>
-            <div class="brand-title">(Knowledge of Wisdom and Tafsir)</div>
-        </a>
-        <button class="welcome-shortcut-btn" onclick="openWelcomeScreen()">✨ Motivasi Ayat</button>
-    </header>
+    <!-- NAVBAR ATAS DENGAN EMOTICON -->
+    <nav class="top-navbar" aria-label="Menu Utama">
+        <div class="top-brand-row">
+            <a href="#" class="brand-logo" onclick="openWelcomeScreen(); return false;">
+                <div class="logo-badge">KWT</div>
+                <div class="brand-title">(Knowledge of Wisdom and Tafsir)</div>
+            </a>
+            <button class="welcome-shortcut-btn" onclick="openWelcomeScreen()">✨ Motivasi Ayat</button>
+        </div>
+        <ul class="nav-links">
+            <li class="nav-item"><button id="btn-pengetahuan" onclick="selectMenuTab('pengetahuan', this)"><span class="nav-emoji">📚</span><span>Pengetahuan Al-Qur'an</span></button></li>
+            <li class="nav-item"><button id="btn-mushaf" onclick="selectMenuTab('mushaf', this)"><span class="nav-emoji">📖</span><span>Mushaf Digital</span></button></li>
+            <li class="nav-item"><button id="btn-hafalan" onclick="selectMenuTab('hafalan', this)"><span class="nav-emoji">🧕</span><span>Hafalan Qur'an</span></button></li>
+            <li class="nav-item"><button id="btn-tafsir" onclick="selectMenuTab('tafsir', this)"><span class="nav-emoji">🕌</span><span>Tafsir</span></button></li>
+            <li class="nav-item"><button id="btn-alam" onclick="selectMenuTab('alam', this)"><span class="nav-emoji">🌿</span><span>Al-Qur'an &amp; Alam</span></button></li>
+            <li class="nav-item"><button id="btn-moral" onclick="selectMenuTab('moral', this)"><span class="nav-emoji">🤍</span><span>Pesan Moral</span></button></li>
+            <li class="nav-item"><button id="btn-sholat" onclick="selectMenuTab('sholat', this)"><span class="nav-emoji">🕐</span><span>Jadwal Sholat</span></button></li>
+            <li class="nav-item"><button id="btn-kalender" onclick="selectMenuTab('kalender', this)"><span class="nav-emoji">🗓️</span><span>Kalender Hijriyah</span></button></li>
+            <li class="nav-item"><button id="btn-koleksi" onclick="selectMenuTab('koleksi', this)"><span class="nav-emoji">⭐</span><span>Koleksi Saya</span></button></li>
+            <li class="nav-item"><button id="btn-about" onclick="selectMenuTab('about', this)"><span class="nav-emoji">ℹ️</span><span>About Us</span></button></li>
+        </ul>
+    </nav>
 
     <!-- HALAMAN PEMBUKA MOTIVASI AYAT AL-QUR'AN -->
     <section id="welcome-screen" class="welcome-screen">
@@ -1462,7 +1726,7 @@
         </div>
     </section>
 
-    <!-- KONTEN UTAMA SETELAH MEMBUKA MENU -->
+    <!-- KONTEN UTAMA -->
     <div id="main-app-shell" class="main-app-shell">
         <header class="hero">
             <h1 id="tab-title">Pengetahuan Al-Qur'an</h1>
@@ -1543,18 +1807,28 @@
                 </div>
             </section>
 
-            <!-- FITUR 2: MUSHAF DIGITAL -->
+            <!-- FITUR 2: MUSHAF DIGITAL (SURAH & JUZ) -->
             <section id="mushaf" class="tab-content">
                 <div id="surah-list-view">
-                    <div class="mushaf-controls">
-                        <input type="text" id="search-surah" class="search-input" placeholder="Cari nama surah, arti, atau nomor..." oninput="filterSurah()">
+                    <div class="mushaf-mode-bar">
+                        <span class="toolbar-label">Pilihan Urutan Mushaf:</span>
+                        <div class="mode-switch-group">
+                            <button id="mode-btn-surah" class="mode-switch-btn active" onclick="setMushafOrderMode('surah')">📜 Urutan Surah (1–114)</button>
+                            <button id="mode-btn-juz" class="mode-switch-btn" onclick="setMushafOrderMode('juz')">📑 Urutan Juz (1–30)</button>
+                        </div>
                     </div>
+
+                    <div class="mushaf-controls">
+                        <input type="text" id="search-surah" class="search-input" placeholder="Cari surah (misal: Al-Fatihah, 1) atau juz (misal: Juz 1, 30)..." oninput="filterMushafIndex()">
+                    </div>
+
                     <div class="surah-list" id="surah-container"></div>
+                    <div class="surah-list" id="juz-container" style="display: none;"></div>
                 </div>
 
                 <div id="surah-detail-view" class="surah-detail-view">
                     <div class="top-bar-detail">
-                        <button class="back-btn" onclick="closeSurahDetail()">&larr; Kembali ke Daftar Surah</button>
+                        <button class="back-btn" onclick="closeSurahDetail()">&larr; Kembali ke Daftar</button>
                         <div>
                             <h2 id="detail-surah-title" style="font-family: var(--font-display); color: var(--primary-dark); font-size: 1.65rem;"></h2>
                             <p id="detail-surah-subtitle" style="color: var(--text-muted); font-size: 0.88rem;"></p>
@@ -1613,7 +1887,38 @@
                 </div>
             </section>
 
-            <!-- FITUR 3: TAFSIR AL-QUR'AN -->
+            <!-- FITUR 3: HAFALAN QUR'AN -->
+            <section id="hafalan" class="tab-content">
+                <div class="hafalan-panel">
+                    <div class="hafalan-controls">
+                        <select id="hafalan-surah-select" class="speed-select" onchange="loadHafalanSurah(this.value)">
+                            <option value="114">114. An-Nas</option>
+                            <option value="113">113. Al-Falaq</option>
+                            <option value="112">112. Al-Ikhlas</option>
+                            <option value="111">111. Al-Lahab</option>
+                            <option value="110">110. An-Nasr</option>
+                            <option value="108">108. Al-Kautsar</option>
+                            <option value="1">1. Al-Fatihah</option>
+                        </select>
+                        <button class="tool-btn on" onclick="resetHafalanSession()">🔄 Sembunyikan Semua Ayat</button>
+                        <button id="voice-rec-btn" class="tool-btn" onclick="toggleVoiceRecognition()">🎤 Mulai Baca (Mikrofon)</button>
+                        <span id="voice-status-text" style="font-size: 0.8rem; color: var(--text-muted);">Mushaf kosong: baca ayat agar muncul. Jika salah/keliru akan keluar warna biru.</span>
+                    </div>
+
+                    <div class="hafalan-input-box">
+                        <div class="toolbar-label">Simulasi / Ketik Lafaz atau Catatan Bacaan Hafalan Anda</div>
+                        <div class="hafalan-input-row">
+                            <input type="text" id="hafalan-recitation-input" class="search-input" placeholder="Ketik bacaan ayat / latin atau gunakan tombol mikrofon lalu klik Cek Bacaan...">
+                            <button class="btn-primary-gold" onclick="evaluateRecitationInput()">Cek Bacaan</button>
+                            <button class="btn-secondary-sand" onclick="markCurrentHafalanErrorBlue()">Tandai Salah (Biru)</button>
+                        </div>
+                    </div>
+
+                    <div id="hafalan-ayat-list"></div>
+                </div>
+            </section>
+
+            <!-- FITUR 4: TAFSIR AL-QUR'AN -->
             <section id="tafsir" class="tab-content">
                 <div class="card-grid" id="tafsir-cards-grid">
                     <article class="card">
@@ -1651,7 +1956,7 @@
                 </div>
             </section>
 
-            <!-- FITUR 4: AL-QUR'AN DAN ALAM -->
+            <!-- FITUR 5: AL-QUR'AN DAN ALAM -->
             <section id="alam" class="tab-content">
                 <div class="card-grid">
                     <article class="card">
@@ -1677,7 +1982,7 @@
                 </div>
             </section>
 
-            <!-- FITUR 5: PESAN MORAL DAN KANDUNGAN AYAT -->
+            <!-- FITUR 6: PESAN MORAL DAN KANDUNGAN AYAT -->
             <section id="moral" class="tab-content">
                 <div class="card-grid">
                     <article class="card">
@@ -1703,12 +2008,37 @@
                 </div>
             </section>
 
-            <!-- FITUR 6: KALENDER UMUM + HIJRIYAH -->
+            <!-- FITUR 7: JADWAL SHOLAT -->
+            <section id="sholat" class="tab-content">
+                <div class="prayer-standalone-shell">
+                    <div class="prayer-header-bar">
+                        <h3 id="prayer-heading">Jadwal Sholat, Adzan &amp; Iqamah</h3>
+                        <div class="location-bar-controls">
+                            <select id="prayer-city-select" class="speed-select" onchange="onPrayerCityChange(this.value)">
+                                <option value="mojokerto">Mojokerto, Jawa Timur</option>
+                                <option value="kediri">Kediri, Jawa Timur</option>
+                                <option value="surabaya">Surabaya, Jawa Timur</option>
+                                <option value="jakarta">Jakarta, DKI Jakarta</option>
+                                <option value="bandung">Bandung, Jawa Barat</option>
+                                <option value="yogyakarta">Yogyakarta, DI Yogyakarta</option>
+                                <option value="makassar">Makassar, Sulawesi Selatan</option>
+                                <option value="medan">Medan, Sumatera Utara</option>
+                            </select>
+                            <button class="tool-btn" onclick="detectUserLocationForPrayer()">📍 Deteksi Lokasi</button>
+                        </div>
+                    </div>
+                    <div id="prayer-location-badge" style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">Lokasi: Mojokerto, Jawa Timur</div>
+                    <div id="ramadan-schedule-container"></div>
+                    <div id="prayer-cards-grid" class="prayer-grid"></div>
+                </div>
+            </section>
+
+            <!-- FITUR 8: KALENDER UMUM + HIJRIYAH + PASARAN -->
             <section id="kalender" class="tab-content">
                 <div class="cal-shell">
                     <div class="cal-banner">
                         <div>
-                            <div class="cal-banner-today" id="cal-today-masehi">Rabu, 9 Desember 2026</div>
+                            <div class="cal-banner-today" id="cal-today-masehi">Kamis Legi, 10 Desember 2026</div>
                             <div class="cal-banner-hijri-sub" id="cal-today-hijri">Kalender Masehi &amp; Penanggalan Hijriyah</div>
                         </div>
                         <button class="back-btn" onclick="goToCurrentMonth()">Hari Ini</button>
@@ -1758,7 +2088,7 @@
                 </div>
             </section>
 
-            <!-- FITUR 7: KOLEKSI SAYA -->
+            <!-- FITUR 9: KOLEKSI SAYA -->
             <section id="koleksi" class="tab-content">
                 <div class="collection-toolbar">
                     <div class="collection-tabs">
@@ -1772,13 +2102,13 @@
                 <div id="collection-list-container" class="collection-list"></div>
             </section>
 
-            <!-- FITUR 8: ABOUT US -->
+            <!-- FITUR 10: ABOUT US -->
             <section id="about" class="tab-content">
                 <div class="about-card">
                     <div class="card-tag">Tentang Platform</div>
                     <h2>About Us</h2>
                     <p>
-                        <strong>KWT (Knowledge of Wisdom and Tafsir)</strong> adalah website kajian dan digitalisasi Al-Qur'an yang menghadirkan pengetahuan keilmuan Al-Qur'an, mushaf digital, ragam tafsir, keterkaitan ayat dengan alam, pesan moral, kalender Hijriyah, serta ruang koleksi pribadi dalam satu platform yang tertata.
+                        <strong>KWT (Knowledge of Wisdom and Tafsir)</strong> adalah website kajian dan digitalisasi Al-Qur'an yang menghadirkan pengetahuan keilmuan Al-Qur'an, mushaf digital, latihan hafalan Qur'an, ragam tafsir, keterkaitan ayat dengan alam, pesan moral, jadwal sholat, kalender Hijriyah, serta ruang koleksi pribadi dalam satu platform yang tertata.
                     </p>
                     <p>
                         Website ini dikelola oleh <strong>Kamiliyah Wahyuning Tiyas</strong> sebagai bagian dari pengembangan media pembelajaran dan tugas mata kuliah Digitalisasi Al-Qur'an.
@@ -1796,20 +2126,6 @@
         </footer>
     </div>
 
-    <!-- NAVBAR / MENU DI BAWAH DENGAN IKON & EMOJI -->
-    <nav class="bottom-navbar" aria-label="Menu Utama">
-        <ul class="nav-links">
-            <li class="nav-item"><button id="btn-pengetahuan" onclick="selectMenuTab('pengetahuan', this)"><span class="nav-emoji">📖</span><span>Pengetahuan Al-Qur'an</span></button></li>
-            <li class="nav-item"><button id="btn-mushaf" onclick="selectMenuTab('mushaf', this)"><span class="nav-emoji">📗</span><span>Mushaf Digital</span></button></li>
-            <li class="nav-item"><button id="btn-tafsir" onclick="selectMenuTab('tafsir', this)"><span class="nav-emoji">🕌</span><span>Tafsir</span></button></li>
-            <li class="nav-item"><button id="btn-alam" onclick="selectMenuTab('alam', this)"><span class="nav-emoji">🌿</span><span>Al-Qur'an &amp; Alam</span></button></li>
-            <li class="nav-item"><button id="btn-moral" onclick="selectMenuTab('moral', this)"><span class="nav-emoji">🤍</span><span>Pesan Moral</span></button></li>
-            <li class="nav-item"><button id="btn-kalender" onclick="selectMenuTab('kalender', this)"><span class="nav-emoji">🗓️</span><span>Kalender Hijriyah</span></button></li>
-            <li class="nav-item"><button id="btn-koleksi" onclick="selectMenuTab('koleksi', this)"><span class="nav-emoji">⭐</span><span>Koleksi Saya</span></button></li>
-            <li class="nav-item"><button id="btn-about" onclick="selectMenuTab('about', this)"><span class="nav-emoji">ℹ️</span><span>About Us</span></button></li>
-        </ul>
-    </nav>
-
     <script>
         const tabData = {
             'pengetahuan': {
@@ -1818,7 +2134,11 @@
             },
             'mushaf': {
                 title: "Mushaf Digital 30 Juz",
-                desc: "Akses 114 Surah Al-Qur'an dengan murottal Syaikh Mishary Rashid Alafasy, opsi latin dan terjemahan, tajwid, dan gulir otomatis konstan."
+                desc: "Pilih urutan berdasarkan Surah atau Juz dengan murottal Syaikh Mishary Rashid Alafasy, latin, terjemahan, tajwid, dan gulir otomatis konstan."
+            },
+            'hafalan': {
+                title: "Hafalan Qur'an",
+                desc: "Mushaf kosong untuk melatih hafalan: ayat muncul saat dibaca, dan bagian yang salah atau keliru akan ditandai warna biru."
             },
             'tafsir': {
                 title: "Tafsir Al-Qur'an Multi-Perspektif",
@@ -1832,9 +2152,13 @@
                 title: "Pesan Moral & Kandungan Ayat",
                 desc: "Nilai-nilai etika, karakter, integritas, dan panduan moral praktis untuk implementasi dalam kehidupan sehari-hari."
             },
+            'sholat': {
+                title: "Jadwal Sholat, Adzan & Iqamah",
+                desc: "Waktu sholat fardhu, sholat sunnah, adzan & iqamah sesuai lokasi, serta jadwal Tarawih, Witir, Sahur, Imsak, dan Buka Puasa saat Ramadan."
+            },
             'kalender': {
                 title: "Kalender Umum & Hijriyah",
-                desc: "Kalender Masehi lengkap dengan tanggal Hijriyah berangka Arab, penanda hari raya, peristiwa penting umat Islam, dan jadwal puasa sunnah."
+                desc: "Kalender Masehi lengkap dengan tanggal Hijriyah berangka Arab, pasaran Jawa, penanda hari raya, peristiwa penting umat Islam, dan jadwal puasa sunnah."
             },
             'koleksi': {
                 title: "Koleksi Saya",
@@ -1912,6 +2236,7 @@
 
         function openWelcomeScreen() {
             stopAutoScroll();
+            stopVoiceRecognition();
             document.getElementById('main-app-shell').classList.remove('active');
             document.getElementById('welcome-screen').classList.remove('hidden');
             document.querySelectorAll('.nav-item button').forEach(btn => btn.classList.remove('active'));
@@ -1931,7 +2256,7 @@
             switchTab(tabId, btnEl);
         }
 
-        // --- KOLEKSI SAYA (AYAT, TAFSIR, TANGGAL PENTING) ---
+        // --- KOLEKSI SAYA ---
         const COLLECTION_STORAGE_KEY = 'kwt_user_collection_v1';
         let userCollection = [];
         let activeCollectionFilter = 'all';
@@ -2068,18 +2393,27 @@
             `).join('');
         }
 
-        // --- KALENDER UMUM + HIJRIYAH ANGKA ARAB ---
+        // --- KALENDER UMUM + HIJRIYAH + PASARAN + JADWAL SHOLAT ---
         const masehiMonthNames = [
             "Januari", "Februari", "Maret", "April", "Mei", "Juni",
             "Juli", "Agustus", "September", "Oktober", "November", "Desember"
         ];
 
         const indoDayNames = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jum'at", "Sabtu"];
-
+        const pasaranNames = ["Legi", "Pahing", "Pon", "Wage", "Kliwon"];
         const arabicIndicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 
         function toArabicDigits(value) {
             return String(value).replace(/\d/g, d => arabicIndicDigits[parseInt(d, 10)]);
+        }
+
+        function getPasaranName(dateObj) {
+            // 10 Desember 2026 adalah Legi (indeks 0)
+            const utcMidnight = Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+            const anchorMidnight = Date.UTC(2026, 11, 10);
+            const diffDays = Math.round((utcMidnight - anchorMidnight) / 86400000);
+            const idx = ((diffDays % 5) + 5) % 5;
+            return pasaranNames[idx];
         }
 
         function getHijriParts(dateObj) {
@@ -2109,91 +2443,202 @@
         ];
 
         const hijriSpecialEvents = {
-            "1-1": {
-                category: "raya",
-                badge: "Hari Besar Islam",
-                title: "Tahun Baru Islam (١ Muharram)",
-                desc: "Awal tahun penanggalan Hijriyah yang menandai momentum hijrah Rasulullah SAW dan pembaharuan tekad keimanan."
-            },
-            "1-10": {
-                category: "peristiwa",
-                badge: "Peristiwa Islam",
-                title: "Hari Asyura (١٠ Muharram)",
-                desc: "Hari bersejarah dalam tradisi Islam yang dianjurkan untuk diisi dengan puasa sunnah Asyura dan amal kebaikan."
-            },
-            "3-12": {
-                category: "peristiwa",
-                badge: "Peristiwa Islam",
-                title: "Maulid Nabi Muhammad SAW (١٢ Rabiul Awal)",
-                desc: "Hari lahir Nabi Muhammad SAW sebagai rahmat bagi seluruh alam; momentum meneladani akhlak, kejujuran, dan kasih sayang beliau."
-            },
-            "7-27": {
-                category: "peristiwa",
-                badge: "Peristiwa Islam",
-                title: "Isra Mi'raj Nabi Muhammad SAW (٢٧ Rajab)",
-                desc: "Perjalanan malam Rasulullah SAW dari Masjidil Haram ke Masjidil Aqsa dan naik ke langit hingga Sidratul Muntaha, peristiwa ditetapkannya shalat lima waktu."
-            },
-            "8-15": {
-                category: "peristiwa",
-                badge: "Peristiwa Islam",
-                title: "Nisfu Syaban (١٥ Syaban)",
-                desc: "Pertengahan bulan Syaban yang menjadi waktu muhasabah diri dan persiapan ruhani menyambut bulan Ramadan."
-            },
-            "9-1": {
-                category: "peristiwa",
-                badge: "Peristiwa Islam",
-                title: "Awal Bulan Ramadan (١ Ramadan)",
-                desc: "Dimulainya ibadah puasa wajib sebulan penuh bagi umat Islam serta memperbanyak tilawah Al-Qur'an dan ibadah malam."
-            },
-            "9-17": {
-                category: "peristiwa",
-                badge: "Peristiwa Islam",
-                title: "Nuzulul Qur'an (١٧ Ramadan)",
-                desc: "Peringatan turunnya wahyu pertama Al-Qur'an kepada Nabi Muhammad SAW sebagai pedoman hidup umat manusia."
-            },
-            "10-1": {
-                category: "raya",
-                badge: "Hari Raya",
-                title: "Hari Raya Idulfitri (١ Syawal)",
-                desc: "Hari kemenangan umat Islam setelah menunaikan puasa Ramadan, dirayakan dengan shalat Idulfitri, takbir, dan saling memaafkan."
-            },
-            "12-8": {
-                category: "peristiwa",
-                badge: "Peristiwa Islam",
-                title: "Hari Tarwiyah (٨ Zulhijah)",
-                desc: "Hari persiapan jamaah haji menuju Mina sekaligus hari utama untuk berpuasa sunnah bagi yang tidak sedang berhaji."
-            },
-            "12-9": {
-                category: "peristiwa",
-                badge: "Peristiwa Islam",
-                title: "Hari Arafah (٩ Zulhijah)",
-                desc: "Hari wukuf di Padang Arafah bagi jamaah haji dan puasa sunnah Arafah bagi kaum muslimin yang tidak berhaji."
-            },
-            "12-10": {
-                category: "raya",
-                badge: "Hari Raya",
-                title: "Hari Raya Iduladha (١٠ Zulhijah)",
-                desc: "Hari raya kurban yang memperingati keteladanan Nabi Ibrahim AS dan Nabi Ismail AS serta memperkuat kepedulian sosial."
-            },
-            "12-11": {
-                category: "raya",
-                badge: "Hari Tasyrik",
-                title: "Hari Tasyrik Pertama (١١ Zulhijah)",
-                desc: "Hari Tasyrik yang diharamkan berpuasa dan dianjurkan memperbanyak dzikir, takbir, serta berbagi daging kurban."
-            },
-            "12-12": {
-                category: "raya",
-                badge: "Hari Tasyrik",
-                title: "Hari Tasyrik Kedua (١٢ Zulhijah)",
-                desc: "Hari Tasyrik lanjutan; batas Nafar Awal bagi jamaah haji yang meninggalkan Mina sebelum matahari terbenam."
-            },
-            "12-13": {
-                category: "raya",
-                badge: "Hari Tasyrik",
-                title: "Hari Tasyrik Ketiga (١٣ Zulhijah)",
-                desc: "Hari Tasyrik terakhir sekaligus batas Nafar Tsani bagi jamaah haji."
-            }
+            "1-1": { category: "raya", badge: "Hari Besar Islam", title: "Tahun Baru Islam (١ Muharram)", desc: "Awal tahun penanggalan Hijriyah yang menandai momentum hijrah Rasulullah SAW dan pembaharuan tekad keimanan." },
+            "1-10": { category: "peristiwa", badge: "Peristiwa Islam", title: "Hari Asyura (١٠ Muharram)", desc: "Hari bersejarah dalam tradisi Islam yang dianjurkan untuk diisi dengan puasa sunnah Asyura dan amal kebaikan." },
+            "3-12": { category: "peristiwa", badge: "Peristiwa Islam", title: "Maulid Nabi Muhammad SAW (١٢ Rabiul Awal)", desc: "Hari lahir Nabi Muhammad SAW sebagai rahmat bagi seluruh alam; momentum meneladani akhlak, kejujuran, dan kasih sayang beliau." },
+            "7-27": { category: "peristiwa", badge: "Peristiwa Islam", title: "Isra Mi'raj Nabi Muhammad SAW (٢٧ Rajab)", desc: "Perjalanan malam Rasulullah SAW dari Masjidil Haram ke Masjidil Aqsa dan naik ke langit hingga Sidratul Muntaha, peristiwa ditetapkannya shalat lima waktu." },
+            "8-15": { category: "peristiwa", badge: "Peristiwa Islam", title: "Nisfu Syaban (١٥ Syaban)", desc: "Pertengahan bulan Syaban yang menjadi waktu muhasabah diri dan persiapan ruhani menyambut bulan Ramadan." },
+            "9-1": { category: "peristiwa", badge: "Peristiwa Islam", title: "Awal Bulan Ramadan (١ Ramadan)", desc: "Dimulainya ibadah puasa wajib sebulan penuh bagi umat Islam serta memperbanyak tilawah Al-Qur'an dan ibadah malam." },
+            "9-17": { category: "peristiwa", badge: "Peristiwa Islam", title: "Nuzulul Qur'an (١٧ Ramadan)", desc: "Peringatan turunnya wahyu pertama Al-Qur'an kepada Nabi Muhammad SAW sebagai pedoman hidup umat manusia." },
+            "10-1": { category: "raya", badge: "Hari Raya", title: "Hari Raya Idulfitri (١ Syawal)", desc: "Hari kemenangan umat Islam setelah menunaikan puasa Ramadan, dirayakan dengan shalat Idulfitri, takbir, dan saling memaafkan." },
+            "12-8": { category: "peristiwa", badge: "Peristiwa Islam", title: "Hari Tarwiyah (٨ Zulhijah)", desc: "Hari persiapan jamaah haji menuju Mina sekaligus hari utama untuk berpuasa sunnah bagi yang tidak sedang berhaji." },
+            "12-9": { category: "peristiwa", badge: "Peristiwa Islam", title: "Hari Arafah (٩ Zulhijah)", desc: "Hari wukuf di Padang Arafah bagi jamaah haji dan puasa sunnah Arafah bagi kaum muslimin yang tidak berhaji." },
+            "12-10": { category: "raya", badge: "Hari Raya", title: "Hari Raya Iduladha (١٠ Zulhijah)", desc: "Hari raya kurban yang memperingati keteladanan Nabi Ibrahim AS dan Nabi Ismail AS serta memperkuat kepedulian sosial." },
+            "12-11": { category: "raya", badge: "Hari Tasyrik", title: "Hari Tasyrik Pertama (١١ Zulhijah)", desc: "Hari Tasyrik yang diharamkan berpuasa dan dianjurkan memperbanyak dzikir, takbir, serta berbagi daging kurban." },
+            "12-12": { category: "raya", badge: "Hari Tasyrik", title: "Hari Tasyrik Kedua (١٢ Zulhijah)", desc: "Hari Tasyrik lanjutan; batas Nafar Awal bagi jamaah haji yang meninggalkan Mina sebelum matahari terbenam." },
+            "12-13": { category: "raya", badge: "Hari Tasyrik", title: "Hari Tasyrik Ketiga (١٣ Zulhijah)", desc: "Hari Tasyrik terakhir sekaligus batas Nafar Tsani bagi jamaah haji." }
         };
+
+        const cityPrayerPresets = {
+            mojokerto: { label: "Mojokerto, Jawa Timur", lat: -7.4726, lng: 112.4385, offsetMin: 0 },
+            kediri: { label: "Kediri, Jawa Timur", lat: -7.848, lng: 112.0178, offsetMin: 2 },
+            surabaya: { label: "Surabaya, Jawa Timur", lat: -7.2575, lng: 112.7521, offsetMin: -2 },
+            jakarta: { label: "Jakarta, DKI Jakarta", lat: -6.2088, lng: 106.8456, offsetMin: 24 },
+            bandung: { label: "Bandung, Jawa Barat", lat: -6.9175, lng: 107.6191, offsetMin: 20 },
+            yogyakarta: { label: "Yogyakarta, DI Yogyakarta", lat: -7.7956, lng: 110.3695, offsetMin: 8 },
+            makassar: { label: "Makassar, Sulawesi Selatan", lat: -5.1477, lng: 119.4327, offsetMin: 28 },
+            medan: { label: "Medan, Sumatera Utara", lat: 3.5952, lng: 98.6722, offsetMin: 15 }
+        };
+
+        let currentCityKey = 'mojokerto';
+        let customLocationLabel = '';
+        let customLatLng = null;
+
+        function minutesToHHMM(totalMinutes) {
+            let mins = ((Math.round(totalMinutes) % 1440) + 1440) % 1440;
+            const h = Math.floor(mins / 60);
+            const m = mins % 60;
+            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+        }
+
+        function computePrayerTimesForDate(dateObj) {
+            const preset = cityPrayerPresets[currentCityKey] || cityPrayerPresets.mojokerto;
+            const dayOfYear = Math.floor((dateObj - new Date(dateObj.getFullYear(), 0, 0)) / 86400000);
+            const seasonalShift = Math.sin((dayOfYear - 80) * (2 * Math.PI / 365)) * 14;
+            const geoAdjust = customLatLng ? Math.round((112.44 - customLatLng.lng) * 4) : preset.offsetMin;
+
+            const subuhMin = 4 * 60 + 18 + seasonalShift * 0.7 + geoAdjust;
+            const terbitMin = 5 * 60 + 36 + seasonalShift * 0.5 + geoAdjust;
+            const dhuhaStartMin = terbitMin + 20;
+            const dhuhaEndMin = 11 * 60 + 25 + seasonalShift * 0.3 + geoAdjust;
+            const dzuhurMin = 11 * 60 + 46 + seasonalShift * 0.2 + geoAdjust;
+            const asharMin = 15 * 60 + 6 + seasonalShift * 0.5 + geoAdjust;
+            const maghribMin = 17 * 60 + 48 - seasonalShift * 0.6 + geoAdjust;
+            const isyaMin = 19 * 60 + 0 - seasonalShift * 0.5 + geoAdjust;
+            const tahajudMin = 2 * 60 + 45 + geoAdjust;
+            const tarawihMin = isyaMin + 15;
+            const witirMin = tarawihMin + 35;
+            const imsakMin = subuhMin - 10;
+            const sahurMin = subuhMin - 45;
+
+            const iqamahDelay = {
+                subuh: 10,
+                dzuhur: 10,
+                ashar: 10,
+                maghrib: 5,
+                isya: 10
+            };
+
+            return {
+                fardhu: [
+                    { name: "Subuh", adzan: minutesToHHMM(subuhMin), iqamah: minutesToHHMM(subuhMin + iqamahDelay.subuh), delay: iqamahDelay.subuh },
+                    { name: "Dzuhur", adzan: minutesToHHMM(dzuhurMin), iqamah: minutesToHHMM(dzuhurMin + iqamahDelay.dzuhur), delay: iqamahDelay.dzuhur },
+                    { name: "Ashar", adzan: minutesToHHMM(asharMin), iqamah: minutesToHHMM(asharMin + iqamahDelay.ashar), delay: iqamahDelay.ashar },
+                    { name: "Maghrib", adzan: minutesToHHMM(maghribMin), iqamah: minutesToHHMM(maghribMin + iqamahDelay.maghrib), delay: iqamahDelay.maghrib },
+                    { name: "Isya", adzan: minutesToHHMM(isyaMin), iqamah: minutesToHHMM(isyaMin + iqamahDelay.isya), delay: iqamahDelay.isya }
+                ],
+                sunnah: [
+                    { name: "Tahajud (Sepertiga Malam)", timeRange: `${minutesToHHMM(tahajudMin)} – ${minutesToHHMM(subuhMin - 5)}`, note: "Sholat sunnah malam utama sebelum Subuh" },
+                    { name: "Dhuha", timeRange: `${minutesToHHMM(dhuhaStartMin)} – ${minutesToHHMM(dhuhaEndMin)}`, note: `Setelah matahari terbit (${minutesToHHMM(terbitMin)}) hingga menjelang Dzuhur` },
+                    { name: "Witir", timeRange: `Mulai ${minutesToHHMM(witirMin)}`, note: "Penutup sholat malam (ganjil: 1, 3, 5 dst.)" }
+                ],
+                ramadan: {
+                    sahur: minutesToHHMM(sahurMin),
+                    imsak: minutesToHHMM(imsakMin),
+                    buka: minutesToHHMM(maghribMin),
+                    tarawih: minutesToHHMM(tarawihMin),
+                    witir: minutesToHHMM(witirMin)
+                }
+            };
+        }
+
+        function onPrayerCityChange(cityVal) {
+            currentCityKey = cityVal;
+            customLocationLabel = '';
+            customLatLng = null;
+            renderPrayerScheduleSection();
+        }
+
+        function detectUserLocationForPrayer() {
+            const badgeEl = document.getElementById('prayer-location-badge');
+            if (!navigator.geolocation) {
+                badgeEl.innerText = `Browser tidak mendukung geolokasi. Menggunakan: ${cityPrayerPresets[currentCityKey].label}`;
+                return;
+            }
+            badgeEl.innerText = 'Mendeteksi lokasi Anda...';
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    customLatLng = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+                    customLocationLabel = `Lokasi GPS (${pos.coords.latitude.toFixed(2)}°, ${pos.coords.longitude.toFixed(2)}°)`;
+                    renderPrayerScheduleSection();
+                },
+                () => {
+                    badgeEl.innerText = `Izin lokasi tidak diberikan. Menggunakan kota terpilih: ${cityPrayerPresets[currentCityKey].label}`;
+                }
+            );
+        }
+
+        function renderRamadanCardsHtml(times) {
+            return `
+                <div class="prayer-grid" style="margin-bottom: 0;">
+                    <div class="prayer-card ramadan">
+                        <div class="prayer-name">🍽️ Waktu Sahur</div>
+                        <div class="prayer-main-time">${times.ramadan.sahur}</div>
+                        <div class="prayer-sub-meta">Anjuran makan sahur menjelang imsak</div>
+                    </div>
+                    <div class="prayer-card ramadan">
+                        <div class="prayer-name">⏳ Waktu Imsak</div>
+                        <div class="prayer-main-time">${times.ramadan.imsak}</div>
+                        <div class="prayer-sub-meta">10 menit sebelum Adzan Subuh (${times.fardhu[0].adzan})</div>
+                    </div>
+                    <div class="prayer-card ramadan">
+                        <div class="prayer-name">🌅 Waktu Buka Puasa</div>
+                        <div class="prayer-main-time">${times.ramadan.buka}</div>
+                        <div class="prayer-sub-meta">Bersamaan dengan Adzan Maghrib</div>
+                    </div>
+                    <div class="prayer-card ramadan">
+                        <div class="prayer-name">🕌 Sholat Tarawih</div>
+                        <div class="prayer-main-time">Mulai ${times.ramadan.tarawih}</div>
+                        <div class="prayer-sub-meta">Dilaksanakan setelah Isya &amp; iqamah</div>
+                    </div>
+                    <div class="prayer-card ramadan">
+                        <div class="prayer-name">✨ Sholat Witir</div>
+                        <div class="prayer-main-time">Mulai ${times.ramadan.witir}</div>
+                        <div class="prayer-sub-meta">Penutup rangkaian sholat malam Ramadan</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPrayerScheduleSection() {
+            const [sy, sm, sd] = selectedDateKey.split('-').map(Number);
+            const selectedDateObj = new Date(sy, sm - 1, sd);
+            const h = getHijriParts(selectedDateObj);
+            const isRamadan = h.month === 9;
+            const times = computePrayerTimesForDate(selectedDateObj);
+
+            const locText = customLocationLabel || cityPrayerPresets[currentCityKey].label;
+            document.getElementById('prayer-heading').innerText = `Jadwal Sholat — ${formatIndoFullDate(selectedDateObj)}`;
+            document.getElementById('prayer-location-badge').innerText = `Lokasi: ${locText} • Tanggal Hijriyah: ${formatHijriFullDate(selectedDateObj)}`;
+
+            const ramadanBoxEl = document.getElementById('ramadan-schedule-container');
+            if (isRamadan) {
+                ramadanBoxEl.innerHTML = `
+                    <div class="ramadan-banner-box">
+                        <h4>🌙 Jadwal Khusus Bulan Ramadan (${toArabicDigits(h.day)} Ramadan ${toArabicDigits(h.year)} H)</h4>
+                        ${renderRamadanCardsHtml(times)}
+                    </div>
+                `;
+            } else {
+                ramadanBoxEl.innerHTML = `
+                    <div class="ramadan-banner-box">
+                        <h4>🌙 Jadwal Bulan Ramadan (Sahur, Imsak, Buka Puasa, Tarawih &amp; Witir)</h4>
+                        <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;">
+                            Saat memasuki bulan Ramadan, jadwal berikut aktif otomatis. Berikut perkiraan waktunya untuk lokasi ini:
+                        </p>
+                        ${renderRamadanCardsHtml(times)}
+                    </div>
+                `;
+            }
+
+            const fardhuHtml = times.fardhu.map(p => `
+                <div class="prayer-card">
+                    <div class="prayer-name">🕌 Sholat ${p.name}</div>
+                    <div class="prayer-main-time">Adzan ${p.adzan}</div>
+                    <div class="prayer-sub-meta">Iqamah: <strong>${p.iqamah}</strong> (+${p.delay} menit setelah Adzan)</div>
+                </div>
+            `).join('');
+
+            const sunnahHtml = times.sunnah.map(s => `
+                <div class="prayer-card sunnah">
+                    <div class="prayer-name">✨ Sholat Sunnah ${s.name}</div>
+                    <div class="prayer-main-time">${s.timeRange}</div>
+                    <div class="prayer-sub-meta">${s.note}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('prayer-cards-grid').innerHTML = fardhuHtml + sunnahHtml;
+        }
 
         function getEntriesForDate(dateObj) {
             const h = getHijriParts(dateObj);
@@ -2243,7 +2688,7 @@
         }
 
         function formatIndoFullDate(d) {
-            return `${indoDayNames[d.getDay()]}, ${d.getDate()} ${masehiMonthNames[d.getMonth()]} ${d.getFullYear()}`;
+            return `${indoDayNames[d.getDay()]} ${getPasaranName(d)}, ${d.getDate()} ${masehiMonthNames[d.getMonth()]} ${d.getFullYear()}`;
         }
 
         function formatHijriFullDate(d) {
@@ -2256,6 +2701,7 @@
             document.getElementById('cal-today-masehi').innerText = formatIndoFullDate(nowDate);
             document.getElementById('cal-today-hijri').innerText = `Hari ini: ${formatHijriFullDate(nowDate)}`;
             renderCalendarView();
+            renderPrayerScheduleSection();
         }
 
         function goToCurrentMonth() {
@@ -2263,6 +2709,7 @@
             viewMonth = nowDate.getMonth();
             selectedDateKey = formatDateKey(nowDate);
             renderCalendarView();
+            renderPrayerScheduleSection();
         }
 
         function shiftCalendarMonth(delta) {
@@ -2338,6 +2785,7 @@
             const isSelected = key === selectedDateKey;
             const isFriday = dObj.getDay() === 5;
             const h = getHijriParts(dObj);
+            const pasaran = getPasaranName(dObj);
             const entries = getEntriesForDate(dObj);
 
             const cell = document.createElement('div');
@@ -2355,6 +2803,7 @@
                     viewMonth = dObj.getMonth();
                 }
                 renderCalendarView();
+                renderPrayerScheduleSection();
             };
 
             const categoriesPresent = [...new Set(entries.map(e => e.category))];
@@ -2370,6 +2819,7 @@
                     <span class="cal-hijri-small">${toArabicDigits(h.day)}</span>
                     <span class="cal-masehi-num">${dObj.getDate()}</span>
                 </div>
+                <div class="cal-pasaran-label">${pasaran}</div>
                 <div class="cal-dots-row">${dotsHtml}</div>
             `;
             return cell;
@@ -2421,9 +2871,9 @@
                             <span class="cal-badge-type">Penanggalan</span>
                         </div>
                         <div class="cal-event-title">Catatan Tanggal: ${selectedDateLabel}</div>
-                        <div class="cal-event-desc">Tanggal pada kalender Masehi dan Hijriyah. Anda tetap dapat menyimpannya ke Koleksi Saya.</div>
+                        <div class="cal-event-desc">Tanggal pada kalender Masehi, Hijriyah, dan pasaran Jawa. Anda tetap dapat menyimpannya ke Koleksi Saya.</div>
                         <div class="cal-event-footer-action">
-                            <button class="save-mini-btn ${alreadySaved ? 'saved' : ''}" onclick="saveCalendarDateItem('${selectedDateKey}', '${selectedDateLabel}', '${selectedHijriLabel}', 'Catatan Tanggal', 'Tanggal pada kalender Masehi dan Hijriyah.', this)">
+                            <button class="save-mini-btn ${alreadySaved ? 'saved' : ''}" onclick="saveCalendarDateItem('${selectedDateKey}', '${selectedDateLabel}', '${selectedHijriLabel}', 'Catatan Tanggal', 'Tanggal pada kalender Masehi, Hijriyah, dan pasaran Jawa.', this)">
                                 ${alreadySaved ? '★ Tersimpan' : '☆ Simpan Tanggal'}
                             </button>
                         </div>
@@ -2461,6 +2911,7 @@
 
         function switchTab(tabId, btnEl) {
             stopAutoScroll();
+            if (tabId !== 'hafalan') stopVoiceRecognition();
 
             document.querySelectorAll('.nav-item button').forEach(btn => btn.classList.remove('active'));
             if (btnEl) {
@@ -2479,15 +2930,23 @@
             if (tabId === 'mushaf' && allSurahData.length === 0) {
                 fetchSurahList();
             }
+            if (tabId === 'hafalan') {
+                const sel = document.getElementById('hafalan-surah-select');
+                loadHafalanSurah(sel ? sel.value : '114');
+            }
+            if (tabId === 'sholat') {
+                renderPrayerScheduleSection();
+            }
             if (tabId === 'koleksi') {
                 renderCollectionList();
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // --- MUSHAF DIGITAL & MUROTTAL SYAIKH MISHARY RASHID ALAFASY ---
+        // --- MUSHAF DIGITAL (URUTAN SURAH & JUZ) + MUROTTAL ALAFASY ---
         let allSurahData = [];
         let currentSurahDetail = null;
+        let currentMushafOrderMode = 'surah';
         let latinEnabled = true;
         let translationEnabled = true;
         let tajwidEnabled = false;
@@ -2497,6 +2956,122 @@
         let lastFrameTime = null;
         let scrollAccumulator = 0;
         let scrollRafId = null;
+
+        function setMushafOrderMode(mode) {
+            currentMushafOrderMode = mode;
+            document.getElementById('mode-btn-surah').classList.toggle('active', mode === 'surah');
+            document.getElementById('mode-btn-juz').classList.toggle('active', mode === 'juz');
+
+            const surahGrid = document.getElementById('surah-container');
+            const juzGrid = document.getElementById('juz-container');
+
+            if (mode === 'surah') {
+                surahGrid.style.display = 'grid';
+                juzGrid.style.display = 'none';
+                if (allSurahData.length === 0) fetchSurahList();
+            } else {
+                surahGrid.style.display = 'none';
+                juzGrid.style.display = 'grid';
+                renderJuzList();
+            }
+            filterMushafIndex();
+        }
+
+        function renderJuzList() {
+            const container = document.getElementById('juz-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            for (let juz = 1; juz <= 30; juz++) {
+                const card = document.createElement('div');
+                card.className = 'surah-card';
+                card.dataset.search = `juz ${juz} ${toArabicDigits(juz)}`;
+                card.onclick = () => loadJuzDetail(juz);
+                card.innerHTML = `
+                    <div class="surah-info">
+                        <div class="surah-number">${juz}</div>
+                        <div>
+                            <div class="surah-title-latin">Juz ${juz}</div>
+                            <div class="surah-title-translation">Bagian ke-${juz} dari 30 Juz Al-Qur'an</div>
+                        </div>
+                    </div>
+                    <div class="surah-title-arabic">الجزء ${toArabicDigits(juz)}</div>
+                `;
+                container.appendChild(card);
+            }
+        }
+
+        function filterMushafIndex() {
+            const query = (document.getElementById('search-surah').value || '').toLowerCase().trim();
+            if (currentMushafOrderMode === 'surah') {
+                const filtered = allSurahData.filter(s =>
+                    s.namaLatin.toLowerCase().includes(query) ||
+                    s.nomor.toString().includes(query) ||
+                    s.arti.toLowerCase().includes(query)
+                );
+                renderSurahList(filtered);
+            } else {
+                const cards = document.querySelectorAll('#juz-container .surah-card');
+                cards.forEach(c => {
+                    const txt = (c.dataset.search || '').toLowerCase();
+                    c.style.display = txt.includes(query) ? 'flex' : 'none';
+                });
+            }
+        }
+
+        async function loadJuzDetail(juzNumber) {
+            stopAutoScroll();
+            document.getElementById('surah-list-view').style.display = 'none';
+            const detailView = document.getElementById('surah-detail-view');
+            detailView.style.display = 'block';
+
+            const ayatContainer = document.getElementById('ayat-container');
+            ayatContainer.innerHTML = `<p style="text-align: center; color: var(--text-muted); padding: 36px 0;">Memuat ayat Juz ${juzNumber}...</p>`;
+
+            try {
+                const response = await fetch(`https://api.alquran.cloud/v1/juz/${juzNumber}/quran-uthmani`);
+                const arJson = await response.json();
+                const idResponse = await fetch(`https://api.alquran.cloud/v1/juz/${juzNumber}/id.indonesian`);
+                const idJson = await idResponse.json();
+
+                const arAyahs = arJson.data.ayahs || [];
+                const idAyahs = idJson.data.ayahs || [];
+
+                currentSurahDetail = {
+                    nomor: juzNumber,
+                    isJuzView: true,
+                    namaLatin: `Juz ${juzNumber}`,
+                    nama: `الجزء ${toArabicDigits(juzNumber)}`,
+                    tempatTurun: 'Al-Qur\'an',
+                    arti: `Juz ke-${juzNumber}`,
+                    jumlahAyat: arAyahs.length,
+                    deskripsi: `Menampilkan ayat-ayat dalam Juz ${juzNumber} secara berurutan.`,
+                    ayat: arAyahs.map((a, idx) => ({
+                        nomorAyat: a.numberInSurah,
+                        surahNomor: a.surah.number,
+                        surahNamaLatin: a.surah.englishName,
+                        teksArab: a.text,
+                        teksLatin: '',
+                        teksIndonesia: idAyahs[idx] ? idAyahs[idx].text : '',
+                        audio: {}
+                    }))
+                };
+
+                document.getElementById('detail-surah-title').innerText = `Juz ${juzNumber} (${currentSurahDetail.nama})`;
+                document.getElementById('detail-surah-subtitle').innerText = `${arAyahs.length} Ayat dalam Juz ${juzNumber}`;
+                document.getElementById('detail-asbabun-nuzul').innerText = currentSurahDetail.deskripsi;
+
+                const audioEl = document.getElementById('murottal-audio');
+                const firstSurahNum = arAyahs[0] ? arAyahs[0].surah.number : 1;
+                audioEl.src = `https://server8.mp3quran.net/afs/${String(firstSurahNum).padStart(3, '0')}.mp3`;
+                document.getElementById('murottal-status').innerText =
+                    `Murottal Syaikh Mishary Rashid Alafasy (Juz ${juzNumber} • Mulai QS. ${firstSurahNum})`;
+
+                renderAyatList();
+            } catch (err) {
+                ayatContainer.innerHTML = '<p style="text-align: center; color: var(--text-muted);">Gagal memuat data Juz. Periksa koneksi internet Anda.</p>';
+            }
+        }
 
         function pickAlafasyUrl(audioMap) {
             if (!audioMap || typeof audioMap !== 'object') return '';
@@ -2558,16 +3133,6 @@
                 `;
                 container.appendChild(card);
             });
-        }
-
-        function filterSurah() {
-            const query = document.getElementById('search-surah').value.toLowerCase();
-            const filtered = allSurahData.filter(s =>
-                s.namaLatin.toLowerCase().includes(query) ||
-                s.nomor.toString().includes(query) ||
-                s.arti.toLowerCase().includes(query)
-            );
-            renderSurahList(filtered);
         }
 
         function applyTajwidHighlighting(arabicText) {
@@ -2636,9 +3201,13 @@
             ayatContainer.innerHTML = '';
 
             currentSurahDetail.ayat.forEach((ayat, index) => {
-                const ayahAudio = getAlafasyAyahUrl(currentSurahDetail.nomor, ayat);
-                const saveId = `ayat-${currentSurahDetail.nomor}-${ayat.nomorAyat}`;
+                const effectiveSurahNum = ayat.surahNomor || currentSurahDetail.nomor;
+                const effectiveSurahName = ayat.surahNamaLatin || currentSurahDetail.namaLatin;
+                const ayahAudio = getAlafasyAyahUrl(effectiveSurahNum, ayat);
+                const saveId = `ayat-${effectiveSurahNum}-${ayat.nomorAyat}`;
                 const saved = isItemSaved(saveId);
+                const surahTag = currentSurahDetail.isJuzView ? `QS. ${effectiveSurahName} : ` : '';
+
                 const latinHtml = latinEnabled && ayat.teksLatin
                     ? `<div class="ayat-latin">${ayat.teksLatin}</div>`
                     : '';
@@ -2650,10 +3219,10 @@
                 ayatEl.className = 'ayat-item';
                 ayatEl.innerHTML = `
                     <div class="ayat-header">
-                        <span class="ayat-number-badge">Ayat ${ayat.nomorAyat}</span>
+                        <span class="ayat-number-badge">${surahTag}Ayat ${ayat.nomorAyat}</span>
                         <div class="ayat-header-actions">
-                            <button class="play-ayat-btn" onclick="playAyatAudio('${ayahAudio}', ${ayat.nomorAyat})">Putar (Alafasy)</button>
-                            <button class="save-mini-btn ${saved ? 'saved' : ''}" onclick="saveCurrentAyat(${currentSurahDetail.nomor}, '${currentSurahDetail.namaLatin.replace(/'/g, "\\'")}', currentSurahDetail.ayat[${index}], this)">
+                            <button class="play-ayat-btn" onclick="playAyatAudio('${ayahAudio}', ${ayat.nomorAyat}, '${effectiveSurahName.replace(/'/g, "\\'")}')">Putar (Alafasy)</button>
+                            <button class="save-mini-btn ${saved ? 'saved' : ''}" onclick="saveCurrentAyat(${effectiveSurahNum}, '${effectiveSurahName.replace(/'/g, "\\'")}', currentSurahDetail.ayat[${index}], this)">
                                 ${saved ? '★ Tersimpan' : '☆ Simpan Ayat'}
                             </button>
                         </div>
@@ -2666,13 +3235,13 @@
             });
         }
 
-        function playAyatAudio(url, nomorAyat) {
+        function playAyatAudio(url, nomorAyat, labelSurah) {
             if (!url) return;
             const audioEl = document.getElementById('murottal-audio');
             audioEl.src = url;
             audioEl.play().catch(() => {});
             document.getElementById('murottal-status').innerText =
-                `Surah ${currentSurahDetail.namaLatin} Ayat ${nomorAyat} — Syaikh Mishary Rashid Alafasy`;
+                `${labelSurah || currentSurahDetail.namaLatin} Ayat ${nomorAyat} — Syaikh Mishary Rashid Alafasy`;
         }
 
         function toggleLatin() {
@@ -2774,6 +3343,176 @@
             audioEl.pause();
             document.getElementById('surah-detail-view').style.display = 'none';
             document.getElementById('surah-list-view').style.display = 'block';
+        }
+
+        // --- FITUR HAFALAN QUR'AN ---
+        let hafalanAyatList = [];
+        let hafalanRevealedSet = new Set();
+        let hafalanErrorBlueSet = new Set();
+        let activeHafalanIndex = 0;
+        let speechRecognitionInstance = null;
+        let isListeningVoice = false;
+
+        async function loadHafalanSurah(surahNomor) {
+            const container = document.getElementById('hafalan-ayat-list');
+            container.innerHTML = '<p style="text-align: center; color: var(--text-muted); padding: 20px 0;">Memuat kerangka mushaf kosong...</p>';
+            hafalanRevealedSet.clear();
+            hafalanErrorBlueSet.clear();
+            activeHafalanIndex = 0;
+
+            try {
+                const res = await fetch(`https://equran.id/api/v2/surat/${surahNomor}`);
+                const data = await res.json();
+                hafalanAyatList = data.data.ayat || [];
+                renderHafalanCards();
+            } catch (err) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-muted);">Gagal memuat ayat hafalan.</p>';
+            }
+        }
+
+        function resetHafalanSession() {
+            hafalanRevealedSet.clear();
+            hafalanErrorBlueSet.clear();
+            activeHafalanIndex = 0;
+            document.getElementById('hafalan-recitation-input').value = '';
+            renderHafalanCards();
+        }
+
+        function normalizeArabicForCompare(str) {
+            return (str || '')
+                .replace(/[\u064B-\u065F\u0670]/g, '')
+                .replace(/[^\u0621-\u064A\s]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function evaluateRecitationInput() {
+            const inputVal = (document.getElementById('hafalan-recitation-input').value || '').trim();
+            if (!inputVal || hafalanAyatList.length === 0) return;
+
+            const targetAyat = hafalanAyatList[activeHafalanIndex] || hafalanAyatList[0];
+            const cleanInput = normalizeArabicForCompare(inputVal);
+            const cleanTarget = normalizeArabicForCompare(targetAyat.teksArab);
+
+            const hasArabic = /[\u0621-\u064A]/.test(inputVal);
+            const isMatch = hasArabic && cleanInput.length >= 2 && (cleanTarget.includes(cleanInput) || cleanInput.includes(cleanTarget));
+
+            hafalanRevealedSet.add(targetAyat.nomorAyat);
+
+            if (isMatch) {
+                hafalanErrorBlueSet.delete(targetAyat.nomorAyat);
+                if (activeHafalanIndex < hafalanAyatList.length - 1) {
+                    activeHafalanIndex += 1;
+                }
+            } else {
+                hafalanErrorBlueSet.add(targetAyat.nomorAyat);
+            }
+
+            renderHafalanCards();
+        }
+
+        function markCurrentHafalanErrorBlue() {
+            if (hafalanAyatList.length === 0) return;
+            const targetAyat = hafalanAyatList[activeHafalanIndex] || hafalanAyatList[0];
+            hafalanRevealedSet.add(targetAyat.nomorAyat);
+            hafalanErrorBlueSet.add(targetAyat.nomorAyat);
+            renderHafalanCards();
+        }
+
+        function toggleVoiceRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const btn = document.getElementById('voice-rec-btn');
+            const statusEl = document.getElementById('voice-status-text');
+
+            if (!SpeechRecognition) {
+                statusEl.innerText = 'Browser tidak mendukung SpeechRecognition langsung. Gunakan kolom ketik di bawah untuk menguji bacaan.';
+                return;
+            }
+
+            if (isListeningVoice) {
+                stopVoiceRecognition();
+                return;
+            }
+
+            speechRecognitionInstance = new SpeechRecognition();
+            speechRecognitionInstance.lang = 'ar-SA';
+            speechRecognitionInstance.interimResults = false;
+            speechRecognitionInstance.continuous = false;
+
+            speechRecognitionInstance.onstart = () => {
+                isListeningVoice = true;
+                btn.innerText = '⏹ Berhenti Mendengar';
+                btn.classList.add('on');
+                statusEl.innerText = 'Mendengarkan bacaan ayat Anda...';
+            };
+
+            speechRecognitionInstance.onresult = (event) => {
+                const transcript = event.results[0][0].transcript || '';
+                document.getElementById('hafalan-recitation-input').value = transcript;
+                statusEl.innerText = `Terdeteksi: "${transcript}"`;
+                evaluateRecitationInput();
+            };
+
+            speechRecognitionInstance.onerror = () => {
+                statusEl.innerText = 'Mikrofon tidak aktif/diizinkan. Anda tetap dapat mengetik bacaan dan menekan Cek Bacaan.';
+                stopVoiceRecognition();
+            };
+
+            speechRecognitionInstance.onend = () => {
+                stopVoiceRecognition();
+            };
+
+            try {
+                speechRecognitionInstance.start();
+            } catch (e) {
+                stopVoiceRecognition();
+            }
+        }
+
+        function stopVoiceRecognition() {
+            isListeningVoice = false;
+            if (speechRecognitionInstance) {
+                try { speechRecognitionInstance.stop(); } catch (e) {}
+                speechRecognitionInstance = null;
+            }
+            const btn = document.getElementById('voice-rec-btn');
+            if (btn) {
+                btn.innerText = '🎤 Mulai Baca (Mikrofon)';
+                btn.classList.remove('on');
+            }
+        }
+
+        function renderHafalanCards() {
+            const container = document.getElementById('hafalan-ayat-list');
+            if (!container) return;
+
+            container.innerHTML = hafalanAyatList.map((ayat, idx) => {
+                const isRevealed = hafalanRevealedSet.has(ayat.nomorAyat);
+                const isBlueError = hafalanErrorBlueSet.has(ayat.nomorAyat);
+                const isCurrentTarget = idx === activeHafalanIndex;
+
+                const bodyContent = isRevealed
+                    ? `<div class="hafalan-revealed-arabic">${ayat.teksArab}</div>
+                       <div style="font-size: 0.88rem; color: var(--text-muted); margin-top: 6px;">${ayat.teksIndonesia || ''}</div>
+                       ${isBlueError ? `<div class="hafalan-error-text-blue">Tanda biru: bacaan ayat ini terdeteksi keliru/salah — silakan ulangi hafalan ayat ${ayat.nomorAyat}.</div>` : ''}`
+                    : `<div class="hafalan-blank-placeholder">
+                           Mushaf kosong — bacakan Ayat ${ayat.nomorAyat} untuk memunculkan teks ayat
+                       </div>`;
+
+                return `
+                    <div class="hafalan-ayat-card ${isBlueError ? 'is-error-blue' : ''}" onclick="activeHafalanIndex = ${idx};">
+                        <div class="ayat-header">
+                            <span class="ayat-number-badge">Ayat ${ayat.nomorAyat} ${isCurrentTarget ? '• Target Aktif' : ''}</span>
+                            <div class="ayat-header-actions">
+                                ${isBlueError ? `<span class="hafalan-error-badge">Salah (Biru)</span>` : ''}
+                                <button class="play-ayat-btn" onclick="event.stopPropagation(); hafalanRevealedSet.add(${ayat.nomorAyat}); hafalanErrorBlueSet.delete(${ayat.nomorAyat}); renderHafalanCards();">Munculkan</button>
+                                <button class="play-ayat-btn" onclick="event.stopPropagation(); hafalanRevealedSet.add(${ayat.nomorAyat}); hafalanErrorBlueSet.add(${ayat.nomorAyat}); renderHafalanCards();">Salah (Biru)</button>
+                            </div>
+                        </div>
+                        ${bodyContent}
+                    </div>
+                `;
+            }).join('');
         }
 
         loadCollectionFromStorage();
